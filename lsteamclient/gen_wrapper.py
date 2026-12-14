@@ -11,6 +11,7 @@ import os
 import re
 
 SDK_VERSIONS = [
+    "165",
     "164",
     "163",
     "162",
@@ -244,6 +245,7 @@ UNIX_FUNCS = [
     'steamclient_init',
     'steamclient_init_registry',
     'steamclient_next_callback',
+    "steamclient_set_callback_result",
     'steamclient_get_unix_buffer',
     'steamclient_CreateInterface',
     'steamclient_Steam_GetAPICallResult',
@@ -269,7 +271,7 @@ MANUAL_METHODS = {
     "ISteamNetworkingSockets_RunCallbacks": lambda ver, abi: abi == 'w',
     "ISteamNetworkingSockets_SendMessages": True,
     "ISteamNetworkingSockets_ConnectP2PCustomSignaling": lambda ver, abi: abi == 'u' and (ver <= 8 or ver >= 12),
-    "ISteamNetworkingSockets_ReceivedP2PCustomSignal": lambda ver, abi: abi == 'u' and ver <= 8,
+    "ISteamNetworkingSockets_ReceivedP2PCustomSignal": True,
     "ISteamNetworkingSockets_CreateListenSocketIP": lambda ver, abi: abi == 'u' and ver >= 12,
     "ISteamNetworkingSockets_ConnectByIPAddress": lambda ver, abi: abi == 'u' and ver >= 12,
     "ISteamNetworkingSockets_CreateListenSocketP2P": lambda ver, abi: abi == 'u' and ver >= 12,
@@ -293,6 +295,7 @@ MANUAL_METHODS = {
     "ISteamMatchmakingServers_RequestInternetServerList": lambda ver, abi: abi == 'u' or ver >= 2,
     "ISteamMatchmakingServers_RequestLANServerList": lambda ver, abi: abi == 'u' or ver >= 2,
     "ISteamMatchmakingServers_RequestSpectatorServerList": lambda ver, abi: abi == 'u' or ver >= 2,
+    "ISteamMatchmakingServers_ServerFriends": lambda ver, abi: abi == 'u',
     "ISteamMatchmakingServers_ServerRules": lambda ver, abi: abi == 'u',
 
     "ISteamNetworkingUtils_AllocateMessage": True,
@@ -380,7 +383,7 @@ PATH_CONV_METHODS_UTOW = {
 
 PATH_CONV_METHODS_WTOU = {
     "ISteamApps_GetFileDetails": {
-        "pszFileName": {"array": False, "url": False},
+        "pszFileName": {"array": False, "url": False, "slash_in_installdir" : True},
     },
     ### ISteamGameServer::SetModDir - "Just the folder name, not the whole path. I.e. "Spacewar"."
     "ISteamHTMLSurface_LoadURL": {
@@ -1076,6 +1079,8 @@ def handle_method_cpp(method, classname, out, wow64):
     for name, conv in filter(lambda x: x[0] in names, path_conv_wtou.items()):
         if conv['array']:
             out(f'    const char **u_{name} = {prefix}steamclient_dos_to_unix_path_array( params->{name} );\n')
+        elif 'slash_in_installdir' in conv and conv['slash_in_installdir']:
+            out(f'    char *u_{name} = steamclient_dos_to_unix_path_fixup_slash( params->{name}, {int(conv["url"])} );\n')
         else:
             out(f'    char *u_{name} = steamclient_dos_to_unix_path( params->{name}, {int(conv["url"])} );\n')
 

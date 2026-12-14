@@ -300,12 +300,13 @@ static DWORD WINAPI initialize_vr_data( void *arg )
     struct vrclient_init_registry_params params = {.vr_key = arg};
     HKEY vr_key = arg;
     HMODULE openxr;
+    NTSTATUS status;
 
-    VRCLIENT_CALL( vrclient_init_registry, &params );
+    status = WINE_UNIX_CALL( unix_vrclient_init_registry, &params );
 
-    if (!params._ret)
+    if (status || !params._ret)
     {
-        ERR( "Failed to initialize VR info.\n" );
+        ERR( "Failed to initialize VR info, status %#lx, ret %d.\n", status, params._ret );
         set_vr_status( vr_key, -1 );
     }
     else
@@ -604,6 +605,8 @@ w_Texture_t vrclient_translate_texture_d3d12( const w_Texture_t *texture, w_VRVu
     case DXGI_FORMAT_R8G8B8A8_UNORM_SRGB: vk_format = VK_FORMAT_R8G8B8A8_SRGB; break;
     case DXGI_FORMAT_R8G8B8A8_UNORM: vk_format = VK_FORMAT_R8G8B8A8_UNORM; break;
     case DXGI_FORMAT_B8G8R8A8_TYPELESS: vk_format = VK_FORMAT_B8G8R8A8_UNORM; break;
+    case DXGI_FORMAT_B8G8R8A8_UNORM_SRGB: vk_format = VK_FORMAT_B8G8R8A8_SRGB; break;
+    case DXGI_FORMAT_B8G8R8A8_UNORM: vk_format = VK_FORMAT_B8G8R8A8_UNORM; break;
     default:
         ERR("Unsupported DXGI format %#x.\n", resource_desc.Format);
         return *texture;

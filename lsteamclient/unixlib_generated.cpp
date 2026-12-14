@@ -11,6 +11,7 @@ extern "C" const unixlib_entry_t __wine_unix_call_funcs[] =
     steamclient_init,
     steamclient_init_registry,
     steamclient_next_callback,
+    steamclient_set_callback_result,
     steamclient_get_unix_buffer,
     steamclient_CreateInterface,
     steamclient_Steam_GetAPICallResult,
@@ -192,6 +193,8 @@ extern "C" const unixlib_entry_t __wine_unix_call_funcs[] =
     ISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetNumBetas,
     ISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetBetaInfo,
     ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetActiveBeta,
+    ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetGamePerformanceSetting,
+    ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetGameRenderResolution,
     ISteamAppTicket_STEAMAPPTICKET_INTERFACE_VERSION001_GetAppOwnershipTicketData,
     ISteamController_STEAMCONTROLLER_INTERFACE_VERSION_Init,
     ISteamController_STEAMCONTROLLER_INTERFACE_VERSION_Shutdown,
@@ -4996,6 +4999,54 @@ extern "C" const unixlib_entry_t __wine_unix_call_funcs[] =
     ISteamInput_SteamInput006_GetRemotePlaySessionID,
     ISteamInput_SteamInput006_GetSessionInputConfigurationSettings,
     ISteamInput_SteamInput006_SetDualSenseTriggerEffect,
+    ISteamInput_SteamInput007_Init,
+    ISteamInput_SteamInput007_Shutdown,
+    ISteamInput_SteamInput007_SetInputActionManifestFilePath,
+    ISteamInput_SteamInput007_RunFrame,
+    ISteamInput_SteamInput007_BWaitForData,
+    ISteamInput_SteamInput007_BNewDataAvailable,
+    ISteamInput_SteamInput007_GetConnectedControllers,
+    ISteamInput_SteamInput007_EnableDeviceCallbacks,
+    ISteamInput_SteamInput007_EnableActionEventCallbacks,
+    ISteamInput_SteamInput007_GetActionSetHandle,
+    ISteamInput_SteamInput007_ActivateActionSet,
+    ISteamInput_SteamInput007_GetCurrentActionSet,
+    ISteamInput_SteamInput007_ActivateActionSetLayer,
+    ISteamInput_SteamInput007_DeactivateActionSetLayer,
+    ISteamInput_SteamInput007_DeactivateAllActionSetLayers,
+    ISteamInput_SteamInput007_GetActiveActionSetLayers,
+    ISteamInput_SteamInput007_GetDigitalActionHandle,
+    ISteamInput_SteamInput007_GetDigitalActionData,
+    ISteamInput_SteamInput007_GetDigitalActionOrigins,
+    ISteamInput_SteamInput007_GetStringForDigitalActionName,
+    ISteamInput_SteamInput007_GetAnalogActionHandle,
+    ISteamInput_SteamInput007_GetAnalogActionData,
+    ISteamInput_SteamInput007_GetAnalogActionOrigins,
+    ISteamInput_SteamInput007_GetGlyphPNGForActionOrigin,
+    ISteamInput_SteamInput007_GetGlyphSVGForActionOrigin,
+    ISteamInput_SteamInput007_GetGlyphForActionOrigin_Legacy,
+    ISteamInput_SteamInput007_GetStringForActionOrigin,
+    ISteamInput_SteamInput007_GetStringForAnalogActionName,
+    ISteamInput_SteamInput007_StopAnalogActionMomentum,
+    ISteamInput_SteamInput007_GetMotionData,
+    ISteamInput_SteamInput007_TriggerVibration,
+    ISteamInput_SteamInput007_TriggerVibrationExtended,
+    ISteamInput_SteamInput007_TriggerSimpleHapticEvent,
+    ISteamInput_SteamInput007_SetLEDColor,
+    ISteamInput_SteamInput007_Legacy_TriggerHapticPulse,
+    ISteamInput_SteamInput007_Legacy_TriggerRepeatedHapticPulse,
+    ISteamInput_SteamInput007_ShowBindingPanel,
+    ISteamInput_SteamInput007_GetInputTypeForHandle,
+    ISteamInput_SteamInput007_GetControllerForGamepadIndex,
+    ISteamInput_SteamInput007_GetGamepadIndexForController,
+    ISteamInput_SteamInput007_GetStringForXboxOrigin,
+    ISteamInput_SteamInput007_GetGlyphForXboxOrigin,
+    ISteamInput_SteamInput007_GetActionOriginFromXboxOrigin,
+    ISteamInput_SteamInput007_TranslateActionOrigin,
+    ISteamInput_SteamInput007_GetDeviceBindingRevision,
+    ISteamInput_SteamInput007_GetRemotePlaySessionID,
+    ISteamInput_SteamInput007_GetSessionInputConfigurationSettings,
+    ISteamInput_SteamInput007_SetDualSenseTriggerEffect,
     ISteamMasterServerUpdater_SteamMasterServerUpdater001_SetActive,
     ISteamMasterServerUpdater_SteamMasterServerUpdater001_SetHeartbeatInterval,
     ISteamMasterServerUpdater_SteamMasterServerUpdater001_HandleIncomingPacket,
@@ -5321,6 +5372,24 @@ extern "C" const unixlib_entry_t __wine_unix_call_funcs[] =
     ISteamMatchmakingServers_SteamMatchMakingServers002_PlayerDetails,
     ISteamMatchmakingServers_SteamMatchMakingServers002_ServerRules,
     ISteamMatchmakingServers_SteamMatchMakingServers002_CancelServerQuery,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_RequestInternetServerList,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_RequestLANServerList,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_RequestFriendsServerList,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_RequestFavoritesServerList,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_RequestHistoryServerList,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_RequestSpectatorServerList,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_ReleaseRequest,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_GetServerDetails,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_CancelQuery,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_RefreshQuery,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_IsRefreshing,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_GetServerCount,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_RefreshServer,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_PingServer,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_PlayerDetails,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_ServerRules,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_ServerFriends,
+    ISteamMatchmakingServers_SteamMatchMakingServers003_CancelServerQuery,
     ISteamNetworking_SteamNetworking001_CreateListenSocket,
     ISteamNetworking_SteamNetworking001_CreateP2PConnectionSocket,
     ISteamNetworking_SteamNetworking001_CreateConnectionSocket,
@@ -5660,6 +5729,53 @@ extern "C" const unixlib_entry_t __wine_unix_call_funcs[] =
     ISteamNetworkingSockets_SteamNetworkingSockets012_CreateListenSocketP2PFakeIP,
     ISteamNetworkingSockets_SteamNetworkingSockets012_GetRemoteFakeIPForConnection,
     ISteamNetworkingSockets_SteamNetworkingSockets012_CreateFakeUDPPort,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_CreateListenSocketIP,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_ConnectByIPAddress,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_CreateListenSocketP2P,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_ConnectP2P,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_AcceptConnection,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_CloseConnection,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_CloseListenSocket,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_SetConnectionUserData,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_GetConnectionUserData,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_SetConnectionName,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_GetConnectionName,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_SendMessageToConnection,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_SendMessages,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_FlushMessagesOnConnection,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_ReceiveMessagesOnConnection,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_GetConnectionInfo,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_GetConnectionRealTimeStatus,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_GetDetailedConnectionStatus,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_GetListenSocketAddress,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_CreateSocketPair,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_ConfigureConnectionLanes,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_GetIdentity,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_InitAuthentication,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_GetAuthenticationStatus,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_CreatePollGroup,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_DestroyPollGroup,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_SetConnectionPollGroup,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_ReceiveMessagesOnPollGroup,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_ReceivedRelayAuthTicket,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_FindRelayAuthTicketForServer,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_ConnectToHostedDedicatedServer,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_GetHostedDedicatedServerPort,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_GetHostedDedicatedServerPOPID,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_GetHostedDedicatedServerAddress,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_CreateHostedDedicatedServerListenSocket,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_GetGameCoordinatorServerLogin,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_ConnectP2PCustomSignaling,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_ReceivedP2PCustomSignal,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_GetCertificateRequest,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_SetCertificate,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_ResetIdentity,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_RunCallbacks,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_BeginAsyncRequestFakeIP,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_GetFakeIP,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_CreateListenSocketP2PFakeIP,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_GetRemoteFakeIPForConnection,
+    ISteamNetworkingSockets_SteamNetworkingSockets013_CreateFakeUDPPort,
     ISteamNetworkingSocketsSerialized_SteamNetworkingSocketsSerialized002_SendP2PRendezvous,
     ISteamNetworkingSocketsSerialized_SteamNetworkingSocketsSerialized002_SendP2PConnectionFailure,
     ISteamNetworkingSocketsSerialized_SteamNetworkingSocketsSerialized002_GetCertAsync,
@@ -6409,6 +6525,46 @@ extern "C" const unixlib_entry_t __wine_unix_call_funcs[] =
     ISteamUtils_SteamUtils010_SetGameLauncherMode,
     ISteamUtils_SteamUtils010_DismissFloatingGamepadTextInput,
     ISteamUtils_SteamUtils010_DismissGamepadTextInput,
+    ISteamUtils_SteamUtils011_GetSecondsSinceAppActive,
+    ISteamUtils_SteamUtils011_GetSecondsSinceComputerActive,
+    ISteamUtils_SteamUtils011_GetConnectedUniverse,
+    ISteamUtils_SteamUtils011_GetServerRealTime,
+    ISteamUtils_SteamUtils011_GetIPCountry,
+    ISteamUtils_SteamUtils011_GetImageSize,
+    ISteamUtils_SteamUtils011_GetImageRGBA,
+    ISteamUtils_SteamUtils011_GetCurrentBatteryPower,
+    ISteamUtils_SteamUtils011_GetAppID,
+    ISteamUtils_SteamUtils011_SetOverlayNotificationPosition,
+    ISteamUtils_SteamUtils011_IsAPICallCompleted,
+    ISteamUtils_SteamUtils011_GetAPICallFailureReason,
+    ISteamUtils_SteamUtils011_GetAPICallResult,
+    ISteamUtils_SteamUtils011_RunFrame,
+    ISteamUtils_SteamUtils011_GetIPCCallCount,
+    ISteamUtils_SteamUtils011_SetWarningMessageHook,
+    ISteamUtils_SteamUtils011_IsOverlayEnabled,
+    ISteamUtils_SteamUtils011_BOverlayNeedsPresent,
+    ISteamUtils_SteamUtils011_CheckFileSignature,
+    ISteamUtils_SteamUtils011_ShowGamepadTextInput,
+    ISteamUtils_SteamUtils011_GetEnteredGamepadTextLength,
+    ISteamUtils_SteamUtils011_GetEnteredGamepadTextInput,
+    ISteamUtils_SteamUtils011_GetSteamUILanguage,
+    ISteamUtils_SteamUtils011_IsSteamRunningInVR,
+    ISteamUtils_SteamUtils011_SetOverlayNotificationInset,
+    ISteamUtils_SteamUtils011_IsSteamInBigPictureMode,
+    ISteamUtils_SteamUtils011_StartVRDashboard,
+    ISteamUtils_SteamUtils011_IsVRHeadsetStreamingEnabled,
+    ISteamUtils_SteamUtils011_SetVRHeadsetStreamingEnabled,
+    ISteamUtils_SteamUtils011_IsSteamChinaLauncher,
+    ISteamUtils_SteamUtils011_InitFilterText,
+    ISteamUtils_SteamUtils011_FilterText,
+    ISteamUtils_SteamUtils011_GetIPv6ConnectivityState,
+    ISteamUtils_SteamUtils011_ShowFloatingGamepadTextInput,
+    ISteamUtils_SteamUtils011_SetGameLauncherMode,
+    ISteamUtils_SteamUtils011_DismissFloatingGamepadTextInput,
+    ISteamUtils_SteamUtils011_DismissGamepadTextInput,
+    ISteamUtils_SteamUtils011_IsRunningOnSteamHardware,
+    ISteamUtils_SteamUtils011_GetSteamHardwareDefaultConfig,
+    ISteamUtils_SteamUtils011_IsRunningUnderProton,
 };
 
 #if defined(__x86_64__) || defined(__aarch64__)
@@ -6417,6 +6573,7 @@ extern "C" const unixlib_entry_t __wine_unix_call_wow64_funcs[] =
     wow64_steamclient_init,
     wow64_steamclient_init_registry,
     wow64_steamclient_next_callback,
+    wow64_steamclient_set_callback_result,
     wow64_steamclient_get_unix_buffer,
     wow64_steamclient_CreateInterface,
     wow64_steamclient_Steam_GetAPICallResult,
@@ -6598,6 +6755,8 @@ extern "C" const unixlib_entry_t __wine_unix_call_wow64_funcs[] =
     wow64_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetNumBetas,
     wow64_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetBetaInfo,
     wow64_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetActiveBeta,
+    wow64_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetGamePerformanceSetting,
+    wow64_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetGameRenderResolution,
     wow64_ISteamAppTicket_STEAMAPPTICKET_INTERFACE_VERSION001_GetAppOwnershipTicketData,
     wow64_ISteamController_STEAMCONTROLLER_INTERFACE_VERSION_Init,
     wow64_ISteamController_STEAMCONTROLLER_INTERFACE_VERSION_Shutdown,
@@ -11402,6 +11561,54 @@ extern "C" const unixlib_entry_t __wine_unix_call_wow64_funcs[] =
     wow64_ISteamInput_SteamInput006_GetRemotePlaySessionID,
     wow64_ISteamInput_SteamInput006_GetSessionInputConfigurationSettings,
     wow64_ISteamInput_SteamInput006_SetDualSenseTriggerEffect,
+    wow64_ISteamInput_SteamInput007_Init,
+    wow64_ISteamInput_SteamInput007_Shutdown,
+    wow64_ISteamInput_SteamInput007_SetInputActionManifestFilePath,
+    wow64_ISteamInput_SteamInput007_RunFrame,
+    wow64_ISteamInput_SteamInput007_BWaitForData,
+    wow64_ISteamInput_SteamInput007_BNewDataAvailable,
+    wow64_ISteamInput_SteamInput007_GetConnectedControllers,
+    wow64_ISteamInput_SteamInput007_EnableDeviceCallbacks,
+    wow64_ISteamInput_SteamInput007_EnableActionEventCallbacks,
+    wow64_ISteamInput_SteamInput007_GetActionSetHandle,
+    wow64_ISteamInput_SteamInput007_ActivateActionSet,
+    wow64_ISteamInput_SteamInput007_GetCurrentActionSet,
+    wow64_ISteamInput_SteamInput007_ActivateActionSetLayer,
+    wow64_ISteamInput_SteamInput007_DeactivateActionSetLayer,
+    wow64_ISteamInput_SteamInput007_DeactivateAllActionSetLayers,
+    wow64_ISteamInput_SteamInput007_GetActiveActionSetLayers,
+    wow64_ISteamInput_SteamInput007_GetDigitalActionHandle,
+    wow64_ISteamInput_SteamInput007_GetDigitalActionData,
+    wow64_ISteamInput_SteamInput007_GetDigitalActionOrigins,
+    wow64_ISteamInput_SteamInput007_GetStringForDigitalActionName,
+    wow64_ISteamInput_SteamInput007_GetAnalogActionHandle,
+    wow64_ISteamInput_SteamInput007_GetAnalogActionData,
+    wow64_ISteamInput_SteamInput007_GetAnalogActionOrigins,
+    wow64_ISteamInput_SteamInput007_GetGlyphPNGForActionOrigin,
+    wow64_ISteamInput_SteamInput007_GetGlyphSVGForActionOrigin,
+    wow64_ISteamInput_SteamInput007_GetGlyphForActionOrigin_Legacy,
+    wow64_ISteamInput_SteamInput007_GetStringForActionOrigin,
+    wow64_ISteamInput_SteamInput007_GetStringForAnalogActionName,
+    wow64_ISteamInput_SteamInput007_StopAnalogActionMomentum,
+    wow64_ISteamInput_SteamInput007_GetMotionData,
+    wow64_ISteamInput_SteamInput007_TriggerVibration,
+    wow64_ISteamInput_SteamInput007_TriggerVibrationExtended,
+    wow64_ISteamInput_SteamInput007_TriggerSimpleHapticEvent,
+    wow64_ISteamInput_SteamInput007_SetLEDColor,
+    wow64_ISteamInput_SteamInput007_Legacy_TriggerHapticPulse,
+    wow64_ISteamInput_SteamInput007_Legacy_TriggerRepeatedHapticPulse,
+    wow64_ISteamInput_SteamInput007_ShowBindingPanel,
+    wow64_ISteamInput_SteamInput007_GetInputTypeForHandle,
+    wow64_ISteamInput_SteamInput007_GetControllerForGamepadIndex,
+    wow64_ISteamInput_SteamInput007_GetGamepadIndexForController,
+    wow64_ISteamInput_SteamInput007_GetStringForXboxOrigin,
+    wow64_ISteamInput_SteamInput007_GetGlyphForXboxOrigin,
+    wow64_ISteamInput_SteamInput007_GetActionOriginFromXboxOrigin,
+    wow64_ISteamInput_SteamInput007_TranslateActionOrigin,
+    wow64_ISteamInput_SteamInput007_GetDeviceBindingRevision,
+    wow64_ISteamInput_SteamInput007_GetRemotePlaySessionID,
+    wow64_ISteamInput_SteamInput007_GetSessionInputConfigurationSettings,
+    wow64_ISteamInput_SteamInput007_SetDualSenseTriggerEffect,
     wow64_ISteamMasterServerUpdater_SteamMasterServerUpdater001_SetActive,
     wow64_ISteamMasterServerUpdater_SteamMasterServerUpdater001_SetHeartbeatInterval,
     wow64_ISteamMasterServerUpdater_SteamMasterServerUpdater001_HandleIncomingPacket,
@@ -11727,6 +11934,24 @@ extern "C" const unixlib_entry_t __wine_unix_call_wow64_funcs[] =
     wow64_ISteamMatchmakingServers_SteamMatchMakingServers002_PlayerDetails,
     wow64_ISteamMatchmakingServers_SteamMatchMakingServers002_ServerRules,
     wow64_ISteamMatchmakingServers_SteamMatchMakingServers002_CancelServerQuery,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_RequestInternetServerList,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_RequestLANServerList,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_RequestFriendsServerList,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_RequestFavoritesServerList,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_RequestHistoryServerList,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_RequestSpectatorServerList,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_ReleaseRequest,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_GetServerDetails,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_CancelQuery,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_RefreshQuery,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_IsRefreshing,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_GetServerCount,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_RefreshServer,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_PingServer,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_PlayerDetails,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_ServerRules,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_ServerFriends,
+    wow64_ISteamMatchmakingServers_SteamMatchMakingServers003_CancelServerQuery,
     wow64_ISteamNetworking_SteamNetworking001_CreateListenSocket,
     wow64_ISteamNetworking_SteamNetworking001_CreateP2PConnectionSocket,
     wow64_ISteamNetworking_SteamNetworking001_CreateConnectionSocket,
@@ -12066,6 +12291,53 @@ extern "C" const unixlib_entry_t __wine_unix_call_wow64_funcs[] =
     wow64_ISteamNetworkingSockets_SteamNetworkingSockets012_CreateListenSocketP2PFakeIP,
     wow64_ISteamNetworkingSockets_SteamNetworkingSockets012_GetRemoteFakeIPForConnection,
     wow64_ISteamNetworkingSockets_SteamNetworkingSockets012_CreateFakeUDPPort,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_CreateListenSocketIP,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_ConnectByIPAddress,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_CreateListenSocketP2P,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_ConnectP2P,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_AcceptConnection,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_CloseConnection,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_CloseListenSocket,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_SetConnectionUserData,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_GetConnectionUserData,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_SetConnectionName,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_GetConnectionName,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_SendMessageToConnection,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_SendMessages,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_FlushMessagesOnConnection,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_ReceiveMessagesOnConnection,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_GetConnectionInfo,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_GetConnectionRealTimeStatus,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_GetDetailedConnectionStatus,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_GetListenSocketAddress,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_CreateSocketPair,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_ConfigureConnectionLanes,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_GetIdentity,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_InitAuthentication,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_GetAuthenticationStatus,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_CreatePollGroup,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_DestroyPollGroup,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_SetConnectionPollGroup,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_ReceiveMessagesOnPollGroup,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_ReceivedRelayAuthTicket,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_FindRelayAuthTicketForServer,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_ConnectToHostedDedicatedServer,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_GetHostedDedicatedServerPort,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_GetHostedDedicatedServerPOPID,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_GetHostedDedicatedServerAddress,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_CreateHostedDedicatedServerListenSocket,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_GetGameCoordinatorServerLogin,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_ConnectP2PCustomSignaling,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_ReceivedP2PCustomSignal,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_GetCertificateRequest,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_SetCertificate,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_ResetIdentity,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_RunCallbacks,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_BeginAsyncRequestFakeIP,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_GetFakeIP,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_CreateListenSocketP2PFakeIP,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_GetRemoteFakeIPForConnection,
+    wow64_ISteamNetworkingSockets_SteamNetworkingSockets013_CreateFakeUDPPort,
     wow64_ISteamNetworkingSocketsSerialized_SteamNetworkingSocketsSerialized002_SendP2PRendezvous,
     wow64_ISteamNetworkingSocketsSerialized_SteamNetworkingSocketsSerialized002_SendP2PConnectionFailure,
     wow64_ISteamNetworkingSocketsSerialized_SteamNetworkingSocketsSerialized002_GetCertAsync,
@@ -12815,6 +13087,46 @@ extern "C" const unixlib_entry_t __wine_unix_call_wow64_funcs[] =
     wow64_ISteamUtils_SteamUtils010_SetGameLauncherMode,
     wow64_ISteamUtils_SteamUtils010_DismissFloatingGamepadTextInput,
     wow64_ISteamUtils_SteamUtils010_DismissGamepadTextInput,
+    wow64_ISteamUtils_SteamUtils011_GetSecondsSinceAppActive,
+    wow64_ISteamUtils_SteamUtils011_GetSecondsSinceComputerActive,
+    wow64_ISteamUtils_SteamUtils011_GetConnectedUniverse,
+    wow64_ISteamUtils_SteamUtils011_GetServerRealTime,
+    wow64_ISteamUtils_SteamUtils011_GetIPCountry,
+    wow64_ISteamUtils_SteamUtils011_GetImageSize,
+    wow64_ISteamUtils_SteamUtils011_GetImageRGBA,
+    wow64_ISteamUtils_SteamUtils011_GetCurrentBatteryPower,
+    wow64_ISteamUtils_SteamUtils011_GetAppID,
+    wow64_ISteamUtils_SteamUtils011_SetOverlayNotificationPosition,
+    wow64_ISteamUtils_SteamUtils011_IsAPICallCompleted,
+    wow64_ISteamUtils_SteamUtils011_GetAPICallFailureReason,
+    wow64_ISteamUtils_SteamUtils011_GetAPICallResult,
+    wow64_ISteamUtils_SteamUtils011_RunFrame,
+    wow64_ISteamUtils_SteamUtils011_GetIPCCallCount,
+    wow64_ISteamUtils_SteamUtils011_SetWarningMessageHook,
+    wow64_ISteamUtils_SteamUtils011_IsOverlayEnabled,
+    wow64_ISteamUtils_SteamUtils011_BOverlayNeedsPresent,
+    wow64_ISteamUtils_SteamUtils011_CheckFileSignature,
+    wow64_ISteamUtils_SteamUtils011_ShowGamepadTextInput,
+    wow64_ISteamUtils_SteamUtils011_GetEnteredGamepadTextLength,
+    wow64_ISteamUtils_SteamUtils011_GetEnteredGamepadTextInput,
+    wow64_ISteamUtils_SteamUtils011_GetSteamUILanguage,
+    wow64_ISteamUtils_SteamUtils011_IsSteamRunningInVR,
+    wow64_ISteamUtils_SteamUtils011_SetOverlayNotificationInset,
+    wow64_ISteamUtils_SteamUtils011_IsSteamInBigPictureMode,
+    wow64_ISteamUtils_SteamUtils011_StartVRDashboard,
+    wow64_ISteamUtils_SteamUtils011_IsVRHeadsetStreamingEnabled,
+    wow64_ISteamUtils_SteamUtils011_SetVRHeadsetStreamingEnabled,
+    wow64_ISteamUtils_SteamUtils011_IsSteamChinaLauncher,
+    wow64_ISteamUtils_SteamUtils011_InitFilterText,
+    wow64_ISteamUtils_SteamUtils011_FilterText,
+    wow64_ISteamUtils_SteamUtils011_GetIPv6ConnectivityState,
+    wow64_ISteamUtils_SteamUtils011_ShowFloatingGamepadTextInput,
+    wow64_ISteamUtils_SteamUtils011_SetGameLauncherMode,
+    wow64_ISteamUtils_SteamUtils011_DismissFloatingGamepadTextInput,
+    wow64_ISteamUtils_SteamUtils011_DismissGamepadTextInput,
+    wow64_ISteamUtils_SteamUtils011_IsRunningOnSteamHardware,
+    wow64_ISteamUtils_SteamUtils011_GetSteamHardwareDefaultConfig,
+    wow64_ISteamUtils_SteamUtils011_IsRunningUnderProton,
 };
 #endif
 C_ASSERT( sizeof(SteamNetworkingIPAddr) >= 18 );
@@ -12823,19 +13135,13 @@ C_ASSERT( sizeof(SteamNetworkingIPAddr().data) >= 16 );
 C_ASSERT( offsetof(SteamNetworkingIPAddr, m_port) == 16 );
 C_ASSERT( sizeof(SteamNetworkingIPAddr().m_port) >= 2 );
 
-C_ASSERT( sizeof(SteamNetworkingIdentity_144) >= 136 );
-C_ASSERT( offsetof(SteamNetworkingIdentity_144, m_eType) == 0 );
-C_ASSERT( sizeof(SteamNetworkingIdentity_144().m_eType) >= 4 );
-C_ASSERT( offsetof(SteamNetworkingIdentity_144, m_cbSize) == 4 );
-C_ASSERT( sizeof(SteamNetworkingIdentity_144().m_cbSize) >= 4 );
-C_ASSERT( offsetof(SteamNetworkingIdentity_144, data) == 8 );
-C_ASSERT( sizeof(SteamNetworkingIdentity_144().data) >= 128 );
-
-C_ASSERT( sizeof(SteamNetworkingIdentity_151) >= 8 );
-C_ASSERT( offsetof(SteamNetworkingIdentity_151, m_eType) == 0 );
-C_ASSERT( sizeof(SteamNetworkingIdentity_151().m_eType) >= 4 );
-C_ASSERT( offsetof(SteamNetworkingIdentity_151, m_cbSize) == 4 );
-C_ASSERT( sizeof(SteamNetworkingIdentity_151().m_cbSize) >= 4 );
+C_ASSERT( sizeof(SteamNetworkingIdentity) >= 136 );
+C_ASSERT( offsetof(SteamNetworkingIdentity, m_eType) == 0 );
+C_ASSERT( sizeof(SteamNetworkingIdentity().m_eType) >= 4 );
+C_ASSERT( offsetof(SteamNetworkingIdentity, m_cbSize) == 4 );
+C_ASSERT( sizeof(SteamNetworkingIdentity().m_cbSize) >= 4 );
+C_ASSERT( offsetof(SteamNetworkingIdentity, data) == 8 );
+C_ASSERT( sizeof(SteamNetworkingIdentity().data) >= 128 );
 
 C_ASSERT( sizeof(SteamNetConnectionInfo_t_153a) >= 696 );
 C_ASSERT( offsetof(SteamNetConnectionInfo_t_153a, m_identityRemote) == 0 );
@@ -12890,32 +13196,6 @@ C_ASSERT( offsetof(SteamNetConnectionInfo_t_144, m_szConnectionDescription) == 3
 C_ASSERT( sizeof(SteamNetConnectionInfo_t_144().m_szConnectionDescription) >= 128 );
 C_ASSERT( offsetof(SteamNetConnectionInfo_t_144, reserved) == 440 );
 C_ASSERT( sizeof(SteamNetConnectionInfo_t_144().reserved) >= 256 );
-
-C_ASSERT( sizeof(SteamNetConnectionInfo_t_151) >= 568 );
-C_ASSERT( offsetof(SteamNetConnectionInfo_t_151, m_identityRemote) == 0 );
-C_ASSERT( sizeof(SteamNetConnectionInfo_t_151().m_identityRemote) >= 8 );
-C_ASSERT( offsetof(SteamNetConnectionInfo_t_151, m_nUserData) == 8 );
-C_ASSERT( sizeof(SteamNetConnectionInfo_t_151().m_nUserData) >= 8 );
-C_ASSERT( offsetof(SteamNetConnectionInfo_t_151, m_hListenSocket) == 16 );
-C_ASSERT( sizeof(SteamNetConnectionInfo_t_151().m_hListenSocket) >= 4 );
-C_ASSERT( offsetof(SteamNetConnectionInfo_t_151, m_addrRemote) == 20 );
-C_ASSERT( sizeof(SteamNetConnectionInfo_t_151().m_addrRemote) >= 18 );
-C_ASSERT( offsetof(SteamNetConnectionInfo_t_151, m__pad1) == 38 );
-C_ASSERT( sizeof(SteamNetConnectionInfo_t_151().m__pad1) >= 2 );
-C_ASSERT( offsetof(SteamNetConnectionInfo_t_151, m_idPOPRemote) == 40 );
-C_ASSERT( sizeof(SteamNetConnectionInfo_t_151().m_idPOPRemote) >= 4 );
-C_ASSERT( offsetof(SteamNetConnectionInfo_t_151, m_idPOPRelay) == 44 );
-C_ASSERT( sizeof(SteamNetConnectionInfo_t_151().m_idPOPRelay) >= 4 );
-C_ASSERT( offsetof(SteamNetConnectionInfo_t_151, m_eState) == 48 );
-C_ASSERT( sizeof(SteamNetConnectionInfo_t_151().m_eState) >= 4 );
-C_ASSERT( offsetof(SteamNetConnectionInfo_t_151, m_eEndReason) == 52 );
-C_ASSERT( sizeof(SteamNetConnectionInfo_t_151().m_eEndReason) >= 4 );
-C_ASSERT( offsetof(SteamNetConnectionInfo_t_151, m_szEndDebug) == 56 );
-C_ASSERT( sizeof(SteamNetConnectionInfo_t_151().m_szEndDebug) >= 128 );
-C_ASSERT( offsetof(SteamNetConnectionInfo_t_151, m_szConnectionDescription) == 184 );
-C_ASSERT( sizeof(SteamNetConnectionInfo_t_151().m_szConnectionDescription) >= 128 );
-C_ASSERT( offsetof(SteamNetConnectionInfo_t_151, reserved) == 312 );
-C_ASSERT( sizeof(SteamNetConnectionInfo_t_151().reserved) >= 256 );
 
 C_ASSERT( sizeof(servernetadr_t) >= 8 );
 C_ASSERT( offsetof(servernetadr_t, m_usConnectionPort) == 0 );
@@ -14317,17 +14597,9 @@ C_ASSERT( sizeof(SteamNetworkingMessagesSessionFailed_t_150) >= 696 );
 C_ASSERT( offsetof(SteamNetworkingMessagesSessionFailed_t_150, m_info) == 0 );
 C_ASSERT( sizeof(SteamNetworkingMessagesSessionFailed_t_150().m_info) >= 696 );
 
-C_ASSERT( sizeof(SteamNetworkingMessagesSessionFailed_t_151) >= 568 );
-C_ASSERT( offsetof(SteamNetworkingMessagesSessionFailed_t_151, m_info) == 0 );
-C_ASSERT( sizeof(SteamNetworkingMessagesSessionFailed_t_151().m_info) >= 568 );
-
-C_ASSERT( sizeof(SteamNetworkingMessagesSessionRequest_t_150) >= 136 );
-C_ASSERT( offsetof(SteamNetworkingMessagesSessionRequest_t_150, m_identityRemote) == 0 );
-C_ASSERT( sizeof(SteamNetworkingMessagesSessionRequest_t_150().m_identityRemote) >= 136 );
-
-C_ASSERT( sizeof(SteamNetworkingMessagesSessionRequest_t_151) >= 8 );
-C_ASSERT( offsetof(SteamNetworkingMessagesSessionRequest_t_151, m_identityRemote) == 0 );
-C_ASSERT( sizeof(SteamNetworkingMessagesSessionRequest_t_151().m_identityRemote) >= 8 );
+C_ASSERT( sizeof(SteamNetworkingMessagesSessionRequest_t) >= 136 );
+C_ASSERT( offsetof(SteamNetworkingMessagesSessionRequest_t, m_identityRemote) == 0 );
+C_ASSERT( sizeof(SteamNetworkingMessagesSessionRequest_t().m_identityRemote) >= 136 );
 
 C_ASSERT( sizeof(SteamNetworkingPOPIDRender) >= 8 );
 C_ASSERT( offsetof(SteamNetworkingPOPIDRender, buf) == 0 );
@@ -14604,6 +14876,48 @@ C_ASSERT( offsetof(WorkshopEULAStatus_t, m_bAccepted) == 16 );
 C_ASSERT( sizeof(WorkshopEULAStatus_t().m_bAccepted) >= 1 );
 C_ASSERT( offsetof(WorkshopEULAStatus_t, m_bNeedsAction) == 17 );
 C_ASSERT( sizeof(WorkshopEULAStatus_t().m_bNeedsAction) >= 1 );
+
+C_ASSERT( sizeof(gameserveritem_t_165) >= 380 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_NetAdr) == 0 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_NetAdr) >= 8 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_nPing) == 8 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_nPing) >= 4 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_bHadSuccessfulResponse) == 12 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_bHadSuccessfulResponse) >= 1 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_bDoNotRefresh) == 13 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_bDoNotRefresh) >= 1 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_szGameDir) == 14 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_szGameDir) >= 32 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_szMap) == 46 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_szMap) >= 32 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_szGameDescription) == 78 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_szGameDescription) >= 64 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_nAppID) == 144 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_nAppID) >= 4 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_nPlayers) == 148 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_nPlayers) >= 4 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_nMaxPlayers) == 152 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_nMaxPlayers) >= 4 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_nBotPlayers) == 156 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_nBotPlayers) >= 4 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_bPassword) == 160 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_bPassword) >= 1 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_bSecure) == 161 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_bSecure) >= 1 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_ulTimeLastPlayed) == 164 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_ulTimeLastPlayed) >= 4 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_nServerVersion) == 168 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_nServerVersion) >= 4 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_szServerName) == 172 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_szServerName) >= 64 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_szGameTags) == 236 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_szGameTags) >= 128 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_steamID) == 364 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_steamID) >= 8 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_nCurrentFriendCount) == 372 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_nCurrentFriendCount) >= 4 );
+C_ASSERT( offsetof(gameserveritem_t_165, m_nTotalFriendCount) == 376 );
+C_ASSERT( sizeof(gameserveritem_t_165().m_nTotalFriendCount) >= 4 );
 
 C_ASSERT( sizeof(gameserveritem_t_105) >= 372 );
 C_ASSERT( offsetof(gameserveritem_t_105, m_NetAdr) == 0 );
@@ -26901,38 +27215,6 @@ C_ASSERT( sizeof(u32_SteamNetConnectionStatusChangedCallback_t_144().m_info) >= 
 C_ASSERT( offsetof(u32_SteamNetConnectionStatusChangedCallback_t_144, m_eOldState) == 700 );
 C_ASSERT( sizeof(u32_SteamNetConnectionStatusChangedCallback_t_144().m_eOldState) >= 4 );
 
-C_ASSERT( sizeof(w64_SteamNetConnectionStatusChangedCallback_t_151) >= 584 );
-C_ASSERT( offsetof(w64_SteamNetConnectionStatusChangedCallback_t_151, m_hConn) == 0 );
-C_ASSERT( sizeof(w64_SteamNetConnectionStatusChangedCallback_t_151().m_hConn) >= 4 );
-C_ASSERT( offsetof(w64_SteamNetConnectionStatusChangedCallback_t_151, m_info) == 8 );
-C_ASSERT( sizeof(w64_SteamNetConnectionStatusChangedCallback_t_151().m_info) >= 568 );
-C_ASSERT( offsetof(w64_SteamNetConnectionStatusChangedCallback_t_151, m_eOldState) == 576 );
-C_ASSERT( sizeof(w64_SteamNetConnectionStatusChangedCallback_t_151().m_eOldState) >= 4 );
-
-C_ASSERT( sizeof(u64_SteamNetConnectionStatusChangedCallback_t_151) >= 576 );
-C_ASSERT( offsetof(u64_SteamNetConnectionStatusChangedCallback_t_151, m_hConn) == 0 );
-C_ASSERT( sizeof(u64_SteamNetConnectionStatusChangedCallback_t_151().m_hConn) >= 4 );
-C_ASSERT( offsetof(u64_SteamNetConnectionStatusChangedCallback_t_151, m_info) == 4 );
-C_ASSERT( sizeof(u64_SteamNetConnectionStatusChangedCallback_t_151().m_info) >= 568 );
-C_ASSERT( offsetof(u64_SteamNetConnectionStatusChangedCallback_t_151, m_eOldState) == 572 );
-C_ASSERT( sizeof(u64_SteamNetConnectionStatusChangedCallback_t_151().m_eOldState) >= 4 );
-
-C_ASSERT( sizeof(w32_SteamNetConnectionStatusChangedCallback_t_151) >= 584 );
-C_ASSERT( offsetof(w32_SteamNetConnectionStatusChangedCallback_t_151, m_hConn) == 0 );
-C_ASSERT( sizeof(w32_SteamNetConnectionStatusChangedCallback_t_151().m_hConn) >= 4 );
-C_ASSERT( offsetof(w32_SteamNetConnectionStatusChangedCallback_t_151, m_info) == 8 );
-C_ASSERT( sizeof(w32_SteamNetConnectionStatusChangedCallback_t_151().m_info) >= 568 );
-C_ASSERT( offsetof(w32_SteamNetConnectionStatusChangedCallback_t_151, m_eOldState) == 576 );
-C_ASSERT( sizeof(w32_SteamNetConnectionStatusChangedCallback_t_151().m_eOldState) >= 4 );
-
-C_ASSERT( sizeof(u32_SteamNetConnectionStatusChangedCallback_t_151) >= 576 );
-C_ASSERT( offsetof(u32_SteamNetConnectionStatusChangedCallback_t_151, m_hConn) == 0 );
-C_ASSERT( sizeof(u32_SteamNetConnectionStatusChangedCallback_t_151().m_hConn) >= 4 );
-C_ASSERT( offsetof(u32_SteamNetConnectionStatusChangedCallback_t_151, m_info) == 4 );
-C_ASSERT( sizeof(u32_SteamNetConnectionStatusChangedCallback_t_151().m_info) >= 568 );
-C_ASSERT( offsetof(u32_SteamNetConnectionStatusChangedCallback_t_151, m_eOldState) == 572 );
-C_ASSERT( sizeof(u32_SteamNetConnectionStatusChangedCallback_t_151().m_eOldState) >= 4 );
-
 #if defined(__x86_64__) || defined(__aarch64__)
 w64_SteamNetConnectionStatusChangedCallback_t_153a::operator u64_SteamNetConnectionStatusChangedCallback_t_153a() const
 {
@@ -27058,72 +27340,6 @@ w32_SteamNetConnectionStatusChangedCallback_t_144::operator u64_SteamNetConnecti
 u64_SteamNetConnectionStatusChangedCallback_t_144::operator w32_SteamNetConnectionStatusChangedCallback_t_144() const
 {
     w32_SteamNetConnectionStatusChangedCallback_t_144 ret;
-    ret.m_hConn = this->m_hConn;
-    ret.m_info = this->m_info;
-    ret.m_eOldState = this->m_eOldState;
-    return ret;
-}
-#endif
-
-#if defined(__x86_64__) || defined(__aarch64__)
-w64_SteamNetConnectionStatusChangedCallback_t_151::operator u64_SteamNetConnectionStatusChangedCallback_t_151() const
-{
-    u64_SteamNetConnectionStatusChangedCallback_t_151 ret;
-    ret.m_hConn = this->m_hConn;
-    ret.m_info = this->m_info;
-    ret.m_eOldState = this->m_eOldState;
-    return ret;
-}
-#endif
-
-#if defined(__x86_64__) || defined(__aarch64__)
-u64_SteamNetConnectionStatusChangedCallback_t_151::operator w64_SteamNetConnectionStatusChangedCallback_t_151() const
-{
-    w64_SteamNetConnectionStatusChangedCallback_t_151 ret;
-    ret.m_hConn = this->m_hConn;
-    ret.m_info = this->m_info;
-    ret.m_eOldState = this->m_eOldState;
-    return ret;
-}
-#endif
-
-#ifdef __i386__
-w32_SteamNetConnectionStatusChangedCallback_t_151::operator u32_SteamNetConnectionStatusChangedCallback_t_151() const
-{
-    u32_SteamNetConnectionStatusChangedCallback_t_151 ret;
-    ret.m_hConn = this->m_hConn;
-    ret.m_info = this->m_info;
-    ret.m_eOldState = this->m_eOldState;
-    return ret;
-}
-#endif
-
-#ifdef __i386__
-u32_SteamNetConnectionStatusChangedCallback_t_151::operator w32_SteamNetConnectionStatusChangedCallback_t_151() const
-{
-    w32_SteamNetConnectionStatusChangedCallback_t_151 ret;
-    ret.m_hConn = this->m_hConn;
-    ret.m_info = this->m_info;
-    ret.m_eOldState = this->m_eOldState;
-    return ret;
-}
-#endif
-
-#if defined(__x86_64__) || defined(__aarch64__)
-w32_SteamNetConnectionStatusChangedCallback_t_151::operator u64_SteamNetConnectionStatusChangedCallback_t_151() const
-{
-    u64_SteamNetConnectionStatusChangedCallback_t_151 ret;
-    ret.m_hConn = this->m_hConn;
-    ret.m_info = this->m_info;
-    ret.m_eOldState = this->m_eOldState;
-    return ret;
-}
-#endif
-
-#if defined(__x86_64__) || defined(__aarch64__)
-u64_SteamNetConnectionStatusChangedCallback_t_151::operator w32_SteamNetConnectionStatusChangedCallback_t_151() const
-{
-    w32_SteamNetConnectionStatusChangedCallback_t_151 ret;
     ret.m_hConn = this->m_hConn;
     ret.m_info = this->m_info;
     ret.m_eOldState = this->m_eOldState;
@@ -27354,110 +27570,6 @@ C_ASSERT( offsetof(u32_SteamNetworkingMessage_t_147, m_nFlags) == 184 );
 C_ASSERT( sizeof(u32_SteamNetworkingMessage_t_147().m_nFlags) >= 4 );
 C_ASSERT( offsetof(u32_SteamNetworkingMessage_t_147, m_nUserData) == 188 );
 C_ASSERT( sizeof(u32_SteamNetworkingMessage_t_147().m_nUserData) >= 8 );
-
-C_ASSERT( sizeof(w64_SteamNetworkingMessage_t_151) >= 80 );
-C_ASSERT( offsetof(w64_SteamNetworkingMessage_t_151, m_pData) == 0 );
-C_ASSERT( sizeof(w64_SteamNetworkingMessage_t_151().m_pData) >= 8 );
-C_ASSERT( offsetof(w64_SteamNetworkingMessage_t_151, m_cbSize) == 8 );
-C_ASSERT( sizeof(w64_SteamNetworkingMessage_t_151().m_cbSize) >= 4 );
-C_ASSERT( offsetof(w64_SteamNetworkingMessage_t_151, m_conn) == 12 );
-C_ASSERT( sizeof(w64_SteamNetworkingMessage_t_151().m_conn) >= 4 );
-C_ASSERT( offsetof(w64_SteamNetworkingMessage_t_151, m_identityPeer) == 16 );
-C_ASSERT( sizeof(w64_SteamNetworkingMessage_t_151().m_identityPeer) >= 8 );
-C_ASSERT( offsetof(w64_SteamNetworkingMessage_t_151, m_nConnUserData) == 24 );
-C_ASSERT( sizeof(w64_SteamNetworkingMessage_t_151().m_nConnUserData) >= 8 );
-C_ASSERT( offsetof(w64_SteamNetworkingMessage_t_151, m_usecTimeReceived) == 32 );
-C_ASSERT( sizeof(w64_SteamNetworkingMessage_t_151().m_usecTimeReceived) >= 8 );
-C_ASSERT( offsetof(w64_SteamNetworkingMessage_t_151, m_nMessageNumber) == 40 );
-C_ASSERT( sizeof(w64_SteamNetworkingMessage_t_151().m_nMessageNumber) >= 8 );
-C_ASSERT( offsetof(w64_SteamNetworkingMessage_t_151, m_pfnFreeData) == 48 );
-C_ASSERT( sizeof(w64_SteamNetworkingMessage_t_151().m_pfnFreeData) >= 8 );
-C_ASSERT( offsetof(w64_SteamNetworkingMessage_t_151, m_pfnRelease) == 56 );
-C_ASSERT( sizeof(w64_SteamNetworkingMessage_t_151().m_pfnRelease) >= 8 );
-C_ASSERT( offsetof(w64_SteamNetworkingMessage_t_151, m_nChannel) == 64 );
-C_ASSERT( sizeof(w64_SteamNetworkingMessage_t_151().m_nChannel) >= 4 );
-C_ASSERT( offsetof(w64_SteamNetworkingMessage_t_151, m_nFlags) == 68 );
-C_ASSERT( sizeof(w64_SteamNetworkingMessage_t_151().m_nFlags) >= 4 );
-C_ASSERT( offsetof(w64_SteamNetworkingMessage_t_151, m_nUserData) == 72 );
-C_ASSERT( sizeof(w64_SteamNetworkingMessage_t_151().m_nUserData) >= 8 );
-
-C_ASSERT( sizeof(u64_SteamNetworkingMessage_t_151) >= 80 );
-C_ASSERT( offsetof(u64_SteamNetworkingMessage_t_151, m_pData) == 0 );
-C_ASSERT( sizeof(u64_SteamNetworkingMessage_t_151().m_pData) >= 8 );
-C_ASSERT( offsetof(u64_SteamNetworkingMessage_t_151, m_cbSize) == 8 );
-C_ASSERT( sizeof(u64_SteamNetworkingMessage_t_151().m_cbSize) >= 4 );
-C_ASSERT( offsetof(u64_SteamNetworkingMessage_t_151, m_conn) == 12 );
-C_ASSERT( sizeof(u64_SteamNetworkingMessage_t_151().m_conn) >= 4 );
-C_ASSERT( offsetof(u64_SteamNetworkingMessage_t_151, m_identityPeer) == 16 );
-C_ASSERT( sizeof(u64_SteamNetworkingMessage_t_151().m_identityPeer) >= 8 );
-C_ASSERT( offsetof(u64_SteamNetworkingMessage_t_151, m_nConnUserData) == 24 );
-C_ASSERT( sizeof(u64_SteamNetworkingMessage_t_151().m_nConnUserData) >= 8 );
-C_ASSERT( offsetof(u64_SteamNetworkingMessage_t_151, m_usecTimeReceived) == 32 );
-C_ASSERT( sizeof(u64_SteamNetworkingMessage_t_151().m_usecTimeReceived) >= 8 );
-C_ASSERT( offsetof(u64_SteamNetworkingMessage_t_151, m_nMessageNumber) == 40 );
-C_ASSERT( sizeof(u64_SteamNetworkingMessage_t_151().m_nMessageNumber) >= 8 );
-C_ASSERT( offsetof(u64_SteamNetworkingMessage_t_151, m_pfnFreeData) == 48 );
-C_ASSERT( sizeof(u64_SteamNetworkingMessage_t_151().m_pfnFreeData) >= 8 );
-C_ASSERT( offsetof(u64_SteamNetworkingMessage_t_151, m_pfnRelease) == 56 );
-C_ASSERT( sizeof(u64_SteamNetworkingMessage_t_151().m_pfnRelease) >= 8 );
-C_ASSERT( offsetof(u64_SteamNetworkingMessage_t_151, m_nChannel) == 64 );
-C_ASSERT( sizeof(u64_SteamNetworkingMessage_t_151().m_nChannel) >= 4 );
-C_ASSERT( offsetof(u64_SteamNetworkingMessage_t_151, m_nFlags) == 68 );
-C_ASSERT( sizeof(u64_SteamNetworkingMessage_t_151().m_nFlags) >= 4 );
-C_ASSERT( offsetof(u64_SteamNetworkingMessage_t_151, m_nUserData) == 72 );
-C_ASSERT( sizeof(u64_SteamNetworkingMessage_t_151().m_nUserData) >= 8 );
-
-C_ASSERT( sizeof(w32_SteamNetworkingMessage_t_151) >= 72 );
-C_ASSERT( offsetof(w32_SteamNetworkingMessage_t_151, m_pData) == 0 );
-C_ASSERT( sizeof(w32_SteamNetworkingMessage_t_151().m_pData) >= 4 );
-C_ASSERT( offsetof(w32_SteamNetworkingMessage_t_151, m_cbSize) == 4 );
-C_ASSERT( sizeof(w32_SteamNetworkingMessage_t_151().m_cbSize) >= 4 );
-C_ASSERT( offsetof(w32_SteamNetworkingMessage_t_151, m_conn) == 8 );
-C_ASSERT( sizeof(w32_SteamNetworkingMessage_t_151().m_conn) >= 4 );
-C_ASSERT( offsetof(w32_SteamNetworkingMessage_t_151, m_identityPeer) == 12 );
-C_ASSERT( sizeof(w32_SteamNetworkingMessage_t_151().m_identityPeer) >= 8 );
-C_ASSERT( offsetof(w32_SteamNetworkingMessage_t_151, m_nConnUserData) == 24 );
-C_ASSERT( sizeof(w32_SteamNetworkingMessage_t_151().m_nConnUserData) >= 8 );
-C_ASSERT( offsetof(w32_SteamNetworkingMessage_t_151, m_usecTimeReceived) == 32 );
-C_ASSERT( sizeof(w32_SteamNetworkingMessage_t_151().m_usecTimeReceived) >= 8 );
-C_ASSERT( offsetof(w32_SteamNetworkingMessage_t_151, m_nMessageNumber) == 40 );
-C_ASSERT( sizeof(w32_SteamNetworkingMessage_t_151().m_nMessageNumber) >= 8 );
-C_ASSERT( offsetof(w32_SteamNetworkingMessage_t_151, m_pfnFreeData) == 48 );
-C_ASSERT( sizeof(w32_SteamNetworkingMessage_t_151().m_pfnFreeData) >= 4 );
-C_ASSERT( offsetof(w32_SteamNetworkingMessage_t_151, m_pfnRelease) == 52 );
-C_ASSERT( sizeof(w32_SteamNetworkingMessage_t_151().m_pfnRelease) >= 4 );
-C_ASSERT( offsetof(w32_SteamNetworkingMessage_t_151, m_nChannel) == 56 );
-C_ASSERT( sizeof(w32_SteamNetworkingMessage_t_151().m_nChannel) >= 4 );
-C_ASSERT( offsetof(w32_SteamNetworkingMessage_t_151, m_nFlags) == 60 );
-C_ASSERT( sizeof(w32_SteamNetworkingMessage_t_151().m_nFlags) >= 4 );
-C_ASSERT( offsetof(w32_SteamNetworkingMessage_t_151, m_nUserData) == 64 );
-C_ASSERT( sizeof(w32_SteamNetworkingMessage_t_151().m_nUserData) >= 8 );
-
-C_ASSERT( sizeof(u32_SteamNetworkingMessage_t_151) >= 68 );
-C_ASSERT( offsetof(u32_SteamNetworkingMessage_t_151, m_pData) == 0 );
-C_ASSERT( sizeof(u32_SteamNetworkingMessage_t_151().m_pData) >= 4 );
-C_ASSERT( offsetof(u32_SteamNetworkingMessage_t_151, m_cbSize) == 4 );
-C_ASSERT( sizeof(u32_SteamNetworkingMessage_t_151().m_cbSize) >= 4 );
-C_ASSERT( offsetof(u32_SteamNetworkingMessage_t_151, m_conn) == 8 );
-C_ASSERT( sizeof(u32_SteamNetworkingMessage_t_151().m_conn) >= 4 );
-C_ASSERT( offsetof(u32_SteamNetworkingMessage_t_151, m_identityPeer) == 12 );
-C_ASSERT( sizeof(u32_SteamNetworkingMessage_t_151().m_identityPeer) >= 8 );
-C_ASSERT( offsetof(u32_SteamNetworkingMessage_t_151, m_nConnUserData) == 20 );
-C_ASSERT( sizeof(u32_SteamNetworkingMessage_t_151().m_nConnUserData) >= 8 );
-C_ASSERT( offsetof(u32_SteamNetworkingMessage_t_151, m_usecTimeReceived) == 28 );
-C_ASSERT( sizeof(u32_SteamNetworkingMessage_t_151().m_usecTimeReceived) >= 8 );
-C_ASSERT( offsetof(u32_SteamNetworkingMessage_t_151, m_nMessageNumber) == 36 );
-C_ASSERT( sizeof(u32_SteamNetworkingMessage_t_151().m_nMessageNumber) >= 8 );
-C_ASSERT( offsetof(u32_SteamNetworkingMessage_t_151, m_pfnFreeData) == 44 );
-C_ASSERT( sizeof(u32_SteamNetworkingMessage_t_151().m_pfnFreeData) >= 4 );
-C_ASSERT( offsetof(u32_SteamNetworkingMessage_t_151, m_pfnRelease) == 48 );
-C_ASSERT( sizeof(u32_SteamNetworkingMessage_t_151().m_pfnRelease) >= 4 );
-C_ASSERT( offsetof(u32_SteamNetworkingMessage_t_151, m_nChannel) == 52 );
-C_ASSERT( sizeof(u32_SteamNetworkingMessage_t_151().m_nChannel) >= 4 );
-C_ASSERT( offsetof(u32_SteamNetworkingMessage_t_151, m_nFlags) == 56 );
-C_ASSERT( sizeof(u32_SteamNetworkingMessage_t_151().m_nFlags) >= 4 );
-C_ASSERT( offsetof(u32_SteamNetworkingMessage_t_151, m_nUserData) == 60 );
-C_ASSERT( sizeof(u32_SteamNetworkingMessage_t_151().m_nUserData) >= 8 );
 
 C_ASSERT( sizeof(w64_SteamNetworkingMessage_t_144) >= 200 );
 C_ASSERT( offsetof(w64_SteamNetworkingMessage_t_144, m_pData) == 0 );
@@ -28087,335 +28199,332 @@ u64_SubmitPlayerResultResultCallback_t::operator w32_SubmitPlayerResultResultCal
 const struct callback_def wow64_callback_data[] = {};
 const struct callback_def callback_data[] =
 {
-    { 152, 164, 24, 16, []( void *d, const void *s ){ *(w32_MicroTxnAuthorizationResponse_t_123 *)d = *(const u32_MicroTxnAuthorizationResponse_t_123 *)s; } },
+    { 152, 165, 24, 16, []( void *d, const void *s ){ *(w32_MicroTxnAuthorizationResponse_t_123 *)d = *(const u32_MicroTxnAuthorizationResponse_t_123 *)s; } },
     /*{ 152, 122, 24, 16 },*/
-    { 209, 164, 40, 32, []( void *d, const void *s ){ *(w32_GSReputation_t_123 *)d = *(const u32_GSReputation_t_123 *)s; } },
+    { 209, 165, 40, 32, []( void *d, const void *s ){ *(w32_GSReputation_t_123 *)d = *(const u32_GSReputation_t_123 *)s; } },
     /*{ 209, 122, 40, 32 },*/
-    { 513, 164, 16, 12, []( void *d, const void *s ){ *(w32_LobbyCreated_t_123 *)d = *(const u32_LobbyCreated_t_123 *)s; } },
+    { 513, 165, 16, 12, []( void *d, const void *s ){ *(w32_LobbyCreated_t_123 *)d = *(const u32_LobbyCreated_t_123 *)s; } },
     /*{ 513, 122, 16, 12 },*/
-    { 1023, 164, 40, 36, []( void *d, const void *s ){ *(w32_FileDetailsResult_t *)d = *(const u32_FileDetailsResult_t *)s; } },
-    { 1106, 164, 32, 28, []( void *d, const void *s ){ *(w32_LeaderboardScoreUploaded_t_123 *)d = *(const u32_LeaderboardScoreUploaded_t_123 *)s; } },
+    { 1023, 165, 40, 36, []( void *d, const void *s ){ *(w32_FileDetailsResult_t *)d = *(const u32_FileDetailsResult_t *)s; } },
+    { 1106, 165, 32, 28, []( void *d, const void *s ){ *(w32_LeaderboardScoreUploaded_t_123 *)d = *(const u32_LeaderboardScoreUploaded_t_123 *)s; } },
     /*{ 1106, 122, 32, 28 },*/
-    { 1111, 164, 16, 12, []( void *d, const void *s ){ *(w32_LeaderboardUGCSet_t_123 *)d = *(const u32_LeaderboardUGCSet_t_123 *)s; } },
+    { 1111, 165, 16, 12, []( void *d, const void *s ){ *(w32_LeaderboardUGCSet_t_123 *)d = *(const u32_LeaderboardUGCSet_t_123 *)s; } },
     /*{ 1111, 122, 16, 12 },*/
     { 1112, 161, 24, 20, []( void *d, const void *s ){ *(w32_PS3TrophiesInstalled_t_123 *)d = *(const u32_PS3TrophiesInstalled_t_123 *)s; } },
     /*{ 1112, 122, 24, 20 },*/
-    { 1221, 164, 712, 704, []( void *d, const void *s ){ *(w32_SteamNetConnectionStatusChangedCallback_t_153a *)d = *(const u32_SteamNetConnectionStatusChangedCallback_t_153a *)s; } },
+    { 1221, 165, 712, 704, []( void *d, const void *s ){ *(w32_SteamNetConnectionStatusChangedCallback_t_153a *)d = *(const u32_SteamNetConnectionStatusChangedCallback_t_153a *)s; } },
     /*{ 1221, 152, 712, 704 },*/
-    { 1221, 151, 584, 576, []( void *d, const void *s ){ *(w32_SteamNetConnectionStatusChangedCallback_t_151 *)d = *(const u32_SteamNetConnectionStatusChangedCallback_t_151 *)s; } },
     { 1303, 151, 288, 280, []( void *d, const void *s ){ *(w32_RemoteStorageAppSyncProgress_t_123 *)d = *(const u32_RemoteStorageAppSyncProgress_t_123 *)s; } },
     /*{ 1303, 122, 288, 280 },*/
-    { 1307, 164, 280, 272, []( void *d, const void *s ){ *(w32_RemoteStorageFileShareResult_t_128x *)d = *(const u32_RemoteStorageFileShareResult_t_128x *)s; } },
+    { 1307, 165, 280, 272, []( void *d, const void *s ){ *(w32_RemoteStorageFileShareResult_t_128x *)d = *(const u32_RemoteStorageFileShareResult_t_128x *)s; } },
     { 1307, 128, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageFileShareResult_t_123 *)d = *(const u32_RemoteStorageFileShareResult_t_123 *)s; } },
     /*{ 1307, 122, 16, 12 },*/
     { 1308, 116, 40, 32, []( void *d, const void *s ){ *(w32_RemoteStorageDownloadUGCResult_t_111x *)d = *(const u32_RemoteStorageDownloadUGCResult_t_111x *)s; } },
-    { 1309, 164, 24, 16, []( void *d, const void *s ){ *(w32_RemoteStoragePublishFileResult_t_125 *)d = *(const u32_RemoteStoragePublishFileResult_t_125 *)s; } },
+    { 1309, 165, 24, 16, []( void *d, const void *s ){ *(w32_RemoteStoragePublishFileResult_t_125 *)d = *(const u32_RemoteStoragePublishFileResult_t_125 *)s; } },
     { 1309, 124, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStoragePublishFileResult_t_123 *)d = *(const u32_RemoteStoragePublishFileResult_t_123 *)s; } },
     /*{ 1309, 122, 16, 12 },*/
     { 1310, 117, 1744, 1732, []( void *d, const void *s ){ *(w32_RemoteStorageGetPublishedFileDetailsResult_t_116x *)d = *(const u32_RemoteStorageGetPublishedFileDetailsResult_t_116x *)s; } },
-    { 1311, 164, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageDeletePublishedFileResult_t_123 *)d = *(const u32_RemoteStorageDeletePublishedFileResult_t_123 *)s; } },
+    { 1311, 165, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageDeletePublishedFileResult_t_123 *)d = *(const u32_RemoteStorageDeletePublishedFileResult_t_123 *)s; } },
     /*{ 1311, 122, 16, 12 },*/
-    { 1312, 164, 416, 412, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateUserPublishedFilesResult_t_123 *)d = *(const u32_RemoteStorageEnumerateUserPublishedFilesResult_t_123 *)s; } },
+    { 1312, 165, 416, 412, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateUserPublishedFilesResult_t_123 *)d = *(const u32_RemoteStorageEnumerateUserPublishedFilesResult_t_123 *)s; } },
     /*{ 1312, 122, 416, 412 },*/
-    { 1313, 164, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageSubscribePublishedFileResult_t_123 *)d = *(const u32_RemoteStorageSubscribePublishedFileResult_t_123 *)s; } },
+    { 1313, 165, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageSubscribePublishedFileResult_t_123 *)d = *(const u32_RemoteStorageSubscribePublishedFileResult_t_123 *)s; } },
     { 1313, 122, 4, 4, []( void *d, const void *s ){ *(w32_RemoteStorageSubscribePublishedFileResult_t_116x *)d = *(const u32_RemoteStorageSubscribePublishedFileResult_t_116x *)s; } },
-    { 1314, 164, 616, 612, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateUserSubscribedFilesResult_t_123 *)d = *(const u32_RemoteStorageEnumerateUserSubscribedFilesResult_t_123 *)s; } },
+    { 1314, 165, 616, 612, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateUserSubscribedFilesResult_t_123 *)d = *(const u32_RemoteStorageEnumerateUserSubscribedFilesResult_t_123 *)s; } },
     /*{ 1314, 122, 616, 612 },*/
-    { 1315, 164, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageUnsubscribePublishedFileResult_t_123 *)d = *(const u32_RemoteStorageUnsubscribePublishedFileResult_t_123 *)s; } },
+    { 1315, 165, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageUnsubscribePublishedFileResult_t_123 *)d = *(const u32_RemoteStorageUnsubscribePublishedFileResult_t_123 *)s; } },
     { 1315, 122, 4, 4, []( void *d, const void *s ){ *(w32_RemoteStorageUnsubscribePublishedFileResult_t_116x *)d = *(const u32_RemoteStorageUnsubscribePublishedFileResult_t_116x *)s; } },
-    { 1316, 164, 24, 16, []( void *d, const void *s ){ *(w32_RemoteStorageUpdatePublishedFileResult_t_125 *)d = *(const u32_RemoteStorageUpdatePublishedFileResult_t_125 *)s; } },
+    { 1316, 165, 24, 16, []( void *d, const void *s ){ *(w32_RemoteStorageUpdatePublishedFileResult_t_125 *)d = *(const u32_RemoteStorageUpdatePublishedFileResult_t_125 *)s; } },
     { 1316, 124, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageUpdatePublishedFileResult_t_123 *)d = *(const u32_RemoteStorageUpdatePublishedFileResult_t_123 *)s; } },
     /*{ 1316, 122, 16, 12 },*/
-    { 1317, 164, 296, 288, []( void *d, const void *s ){ *(w32_RemoteStorageDownloadUGCResult_t_123 *)d = *(const u32_RemoteStorageDownloadUGCResult_t_123 *)s; } },
+    { 1317, 165, 296, 288, []( void *d, const void *s ){ *(w32_RemoteStorageDownloadUGCResult_t_123 *)d = *(const u32_RemoteStorageDownloadUGCResult_t_123 *)s; } },
     /*{ 1317, 122, 296, 288 },*/
-    { 1318, 164, 9760, 9748, []( void *d, const void *s ){ *(w32_RemoteStorageGetPublishedFileDetailsResult_t_126 *)d = *(const u32_RemoteStorageGetPublishedFileDetailsResult_t_126 *)s; } },
+    { 1318, 165, 9760, 9748, []( void *d, const void *s ){ *(w32_RemoteStorageGetPublishedFileDetailsResult_t_126 *)d = *(const u32_RemoteStorageGetPublishedFileDetailsResult_t_126 *)s; } },
     { 1318, 125, 9752, 9744, []( void *d, const void *s ){ *(w32_RemoteStorageGetPublishedFileDetailsResult_t_123 *)d = *(const u32_RemoteStorageGetPublishedFileDetailsResult_t_123 *)s; } },
     /*{ 1318, 122, 9752, 9744 },*/
     { 1318, 119, 9752, 9740, []( void *d, const void *s ){ *(w32_RemoteStorageGetPublishedFileDetailsResult_t_119 *)d = *(const u32_RemoteStorageGetPublishedFileDetailsResult_t_119 *)s; } },
     { 1318, 118, 9496, 9484, []( void *d, const void *s ){ *(w32_RemoteStorageGetPublishedFileDetailsResult_t_118 *)d = *(const u32_RemoteStorageGetPublishedFileDetailsResult_t_118 *)s; } },
-    { 1319, 164, 624, 620, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateWorkshopFilesResult_t_125 *)d = *(const u32_RemoteStorageEnumerateWorkshopFilesResult_t_125 *)s; } },
+    { 1319, 165, 624, 620, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateWorkshopFilesResult_t_125 *)d = *(const u32_RemoteStorageEnumerateWorkshopFilesResult_t_125 *)s; } },
     { 1319, 124, 616, 612, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateWorkshopFilesResult_t_123 *)d = *(const u32_RemoteStorageEnumerateWorkshopFilesResult_t_123 *)s; } },
     /*{ 1319, 122, 616, 612 },*/
-    { 1320, 164, 32, 28, []( void *d, const void *s ){ *(w32_RemoteStorageGetPublishedItemVoteDetailsResult_t_123 *)d = *(const u32_RemoteStorageGetPublishedItemVoteDetailsResult_t_123 *)s; } },
+    { 1320, 165, 32, 28, []( void *d, const void *s ){ *(w32_RemoteStorageGetPublishedItemVoteDetailsResult_t_123 *)d = *(const u32_RemoteStorageGetPublishedItemVoteDetailsResult_t_123 *)s; } },
     /*{ 1320, 122, 32, 28 },*/
-    { 1324, 164, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageUpdateUserPublishedItemVoteResult_t_123 *)d = *(const u32_RemoteStorageUpdateUserPublishedItemVoteResult_t_123 *)s; } },
+    { 1324, 165, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageUpdateUserPublishedItemVoteResult_t_123 *)d = *(const u32_RemoteStorageUpdateUserPublishedItemVoteResult_t_123 *)s; } },
     /*{ 1324, 122, 16, 12 },*/
-    { 1325, 164, 24, 16, []( void *d, const void *s ){ *(w32_RemoteStorageUserVoteDetails_t_123 *)d = *(const u32_RemoteStorageUserVoteDetails_t_123 *)s; } },
+    { 1325, 165, 24, 16, []( void *d, const void *s ){ *(w32_RemoteStorageUserVoteDetails_t_123 *)d = *(const u32_RemoteStorageUserVoteDetails_t_123 *)s; } },
     /*{ 1325, 122, 24, 16 },*/
-    { 1326, 164, 416, 412, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateUserSharedWorkshopFilesResult_t_123 *)d = *(const u32_RemoteStorageEnumerateUserSharedWorkshopFilesResult_t_123 *)s; } },
+    { 1326, 165, 416, 412, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateUserSharedWorkshopFilesResult_t_123 *)d = *(const u32_RemoteStorageEnumerateUserSharedWorkshopFilesResult_t_123 *)s; } },
     /*{ 1326, 122, 416, 412 },*/
-    { 1327, 164, 24, 16, []( void *d, const void *s ){ *(w32_RemoteStorageSetUserPublishedFileActionResult_t_123 *)d = *(const u32_RemoteStorageSetUserPublishedFileActionResult_t_123 *)s; } },
+    { 1327, 165, 24, 16, []( void *d, const void *s ){ *(w32_RemoteStorageSetUserPublishedFileActionResult_t_123 *)d = *(const u32_RemoteStorageSetUserPublishedFileActionResult_t_123 *)s; } },
     /*{ 1327, 122, 24, 16 },*/
-    { 1330, 164, 24, 20, []( void *d, const void *s ){ *(w32_RemoteStoragePublishedFileUpdated_t *)d = *(const u32_RemoteStoragePublishedFileUpdated_t *)s; } },
-    { 2101, 164, 32, 24, []( void *d, const void *s ){ *(w32_HTTPRequestCompleted_t_132x *)d = *(const u32_HTTPRequestCompleted_t_132x *)s; } },
+    { 1330, 165, 24, 20, []( void *d, const void *s ){ *(w32_RemoteStoragePublishedFileUpdated_t *)d = *(const u32_RemoteStoragePublishedFileUpdated_t *)s; } },
+    { 2101, 165, 32, 24, []( void *d, const void *s ){ *(w32_HTTPRequestCompleted_t_132x *)d = *(const u32_HTTPRequestCompleted_t_132x *)s; } },
     { 2101, 132, 24, 20, []( void *d, const void *s ){ *(w32_HTTPRequestCompleted_t_123 *)d = *(const u32_HTTPRequestCompleted_t_123 *)s; } },
     /*{ 2101, 122, 24, 20 },*/
-    { 2102, 164, 16, 12, []( void *d, const void *s ){ *(w32_HTTPRequestHeadersReceived_t_123 *)d = *(const u32_HTTPRequestHeadersReceived_t_123 *)s; } },
+    { 2102, 165, 16, 12, []( void *d, const void *s ){ *(w32_HTTPRequestHeadersReceived_t_123 *)d = *(const u32_HTTPRequestHeadersReceived_t_123 *)s; } },
     /*{ 2102, 122, 16, 12 },*/
-    { 2103, 164, 24, 20, []( void *d, const void *s ){ *(w32_HTTPRequestDataReceived_t_123 *)d = *(const u32_HTTPRequestDataReceived_t_123 *)s; } },
+    { 2103, 165, 24, 20, []( void *d, const void *s ){ *(w32_HTTPRequestDataReceived_t_123 *)d = *(const u32_HTTPRequestDataReceived_t_123 *)s; } },
     /*{ 2103, 122, 24, 20 },*/
-    { 2803, 164, 40, 32, []( void *d, const void *s ){ *(w32_SteamInputConfigurationLoaded_t *)d = *(const u32_SteamInputConfigurationLoaded_t *)s; } },
-    { 2804, 164, 32, 24, []( void *d, const void *s ){ *(w32_SteamInputGamepadSlotChange_t *)d = *(const u32_SteamInputGamepadSlotChange_t *)s; } },
-    { 3402, 164, 9792, 9776, []( void *d, const void *s ){ *(w32_SteamUGCRequestUGCDetailsResult_t_160 *)d = *(const u32_SteamUGCRequestUGCDetailsResult_t_160 *)s; } },
+    { 2803, 165, 40, 32, []( void *d, const void *s ){ *(w32_SteamInputConfigurationLoaded_t *)d = *(const u32_SteamInputConfigurationLoaded_t *)s; } },
+    { 2804, 165, 32, 24, []( void *d, const void *s ){ *(w32_SteamInputGamepadSlotChange_t *)d = *(const u32_SteamInputGamepadSlotChange_t *)s; } },
+    { 3402, 165, 9792, 9776, []( void *d, const void *s ){ *(w32_SteamUGCRequestUGCDetailsResult_t_160 *)d = *(const u32_SteamUGCRequestUGCDetailsResult_t_160 *)s; } },
     { 3402, 159, 9784, 9768, []( void *d, const void *s ){ *(w32_SteamUGCRequestUGCDetailsResult_t_128x *)d = *(const u32_SteamUGCRequestUGCDetailsResult_t_128x *)s; } },
     { 3402, 129, 9776, 9764, []( void *d, const void *s ){ *(w32_SteamUGCRequestUGCDetailsResult_t_129 *)d = *(const u32_SteamUGCRequestUGCDetailsResult_t_129 *)s; } },
     { 3402, 128, 9768, 9760, []( void *d, const void *s ){ *(w32_SteamUGCRequestUGCDetailsResult_t_126 *)d = *(const u32_SteamUGCRequestUGCDetailsResult_t_126 *)s; } },
-    { 3403, 164, 24, 16, []( void *d, const void *s ){ *(w32_CreateItemResult_t *)d = *(const u32_CreateItemResult_t *)s; } },
-    { 3405, 164, 32, 28, []( void *d, const void *s ){ *(w32_ItemInstalled_t_160 *)d = *(const u32_ItemInstalled_t_160 *)s; } },
+    { 3403, 165, 24, 16, []( void *d, const void *s ){ *(w32_CreateItemResult_t *)d = *(const u32_CreateItemResult_t *)s; } },
+    { 3405, 165, 32, 28, []( void *d, const void *s ){ *(w32_ItemInstalled_t_160 *)d = *(const u32_ItemInstalled_t_160 *)s; } },
     { 3405, 159, 16, 12, []( void *d, const void *s ){ *(w32_ItemInstalled_t_130 *)d = *(const u32_ItemInstalled_t_130 *)s; } },
-    { 3406, 164, 24, 16, []( void *d, const void *s ){ *(w32_DownloadItemResult_t *)d = *(const u32_DownloadItemResult_t *)s; } },
-    { 3412, 164, 24, 20, []( void *d, const void *s ){ *(w32_AddUGCDependencyResult_t *)d = *(const u32_AddUGCDependencyResult_t *)s; } },
-    { 3413, 164, 24, 20, []( void *d, const void *s ){ *(w32_RemoveUGCDependencyResult_t *)d = *(const u32_RemoveUGCDependencyResult_t *)s; } },
-    { 3414, 164, 24, 16, []( void *d, const void *s ){ *(w32_AddAppDependencyResult_t *)d = *(const u32_AddAppDependencyResult_t *)s; } },
-    { 3415, 164, 24, 16, []( void *d, const void *s ){ *(w32_RemoveAppDependencyResult_t *)d = *(const u32_RemoveAppDependencyResult_t *)s; } },
-    { 3416, 164, 152, 148, []( void *d, const void *s ){ *(w32_GetAppDependenciesResult_t *)d = *(const u32_GetAppDependenciesResult_t *)s; } },
-    { 3417, 164, 16, 12, []( void *d, const void *s ){ *(w32_DeleteItemResult_t *)d = *(const u32_DeleteItemResult_t *)s; } },
-    { 4502, 164, 48, 48, []( void *d, const void *s ){ *(w32_HTML_NeedsPaint_t *)d = *(const u32_HTML_NeedsPaint_t *)s; } },
-    { 4503, 164, 20, 20, []( void *d, const void *s ){ *(w32_HTML_StartRequest_t *)d = *(const u32_HTML_StartRequest_t *)s; } },
-    { 4505, 164, 24, 24, []( void *d, const void *s ){ *(w32_HTML_URLChanged_t *)d = *(const u32_HTML_URLChanged_t *)s; } },
-    { 4506, 164, 12, 12, []( void *d, const void *s ){ *(w32_HTML_FinishedRequest_t *)d = *(const u32_HTML_FinishedRequest_t *)s; } },
-    { 4507, 164, 8, 8, []( void *d, const void *s ){ *(w32_HTML_OpenLinkInNewTab_t *)d = *(const u32_HTML_OpenLinkInNewTab_t *)s; } },
-    { 4508, 164, 8, 8, []( void *d, const void *s ){ *(w32_HTML_ChangedTitle_t *)d = *(const u32_HTML_ChangedTitle_t *)s; } },
-    { 4513, 164, 20, 20, []( void *d, const void *s ){ *(w32_HTML_LinkAtPosition_t *)d = *(const u32_HTML_LinkAtPosition_t *)s; } },
-    { 4514, 164, 8, 8, []( void *d, const void *s ){ *(w32_HTML_JSAlert_t *)d = *(const u32_HTML_JSAlert_t *)s; } },
-    { 4515, 164, 8, 8, []( void *d, const void *s ){ *(w32_HTML_JSConfirm_t *)d = *(const u32_HTML_JSConfirm_t *)s; } },
-    { 4516, 164, 12, 12, []( void *d, const void *s ){ *(w32_HTML_FileOpenDialog_t *)d = *(const u32_HTML_FileOpenDialog_t *)s; } },
+    { 3406, 165, 24, 16, []( void *d, const void *s ){ *(w32_DownloadItemResult_t *)d = *(const u32_DownloadItemResult_t *)s; } },
+    { 3412, 165, 24, 20, []( void *d, const void *s ){ *(w32_AddUGCDependencyResult_t *)d = *(const u32_AddUGCDependencyResult_t *)s; } },
+    { 3413, 165, 24, 20, []( void *d, const void *s ){ *(w32_RemoveUGCDependencyResult_t *)d = *(const u32_RemoveUGCDependencyResult_t *)s; } },
+    { 3414, 165, 24, 16, []( void *d, const void *s ){ *(w32_AddAppDependencyResult_t *)d = *(const u32_AddAppDependencyResult_t *)s; } },
+    { 3415, 165, 24, 16, []( void *d, const void *s ){ *(w32_RemoveAppDependencyResult_t *)d = *(const u32_RemoveAppDependencyResult_t *)s; } },
+    { 3416, 165, 152, 148, []( void *d, const void *s ){ *(w32_GetAppDependenciesResult_t *)d = *(const u32_GetAppDependenciesResult_t *)s; } },
+    { 3417, 165, 16, 12, []( void *d, const void *s ){ *(w32_DeleteItemResult_t *)d = *(const u32_DeleteItemResult_t *)s; } },
+    { 4502, 165, 48, 48, []( void *d, const void *s ){ *(w32_HTML_NeedsPaint_t *)d = *(const u32_HTML_NeedsPaint_t *)s; } },
+    { 4503, 165, 20, 20, []( void *d, const void *s ){ *(w32_HTML_StartRequest_t *)d = *(const u32_HTML_StartRequest_t *)s; } },
+    { 4505, 165, 24, 24, []( void *d, const void *s ){ *(w32_HTML_URLChanged_t *)d = *(const u32_HTML_URLChanged_t *)s; } },
+    { 4506, 165, 12, 12, []( void *d, const void *s ){ *(w32_HTML_FinishedRequest_t *)d = *(const u32_HTML_FinishedRequest_t *)s; } },
+    { 4507, 165, 8, 8, []( void *d, const void *s ){ *(w32_HTML_OpenLinkInNewTab_t *)d = *(const u32_HTML_OpenLinkInNewTab_t *)s; } },
+    { 4508, 165, 8, 8, []( void *d, const void *s ){ *(w32_HTML_ChangedTitle_t *)d = *(const u32_HTML_ChangedTitle_t *)s; } },
+    { 4513, 165, 20, 20, []( void *d, const void *s ){ *(w32_HTML_LinkAtPosition_t *)d = *(const u32_HTML_LinkAtPosition_t *)s; } },
+    { 4514, 165, 8, 8, []( void *d, const void *s ){ *(w32_HTML_JSAlert_t *)d = *(const u32_HTML_JSAlert_t *)s; } },
+    { 4515, 165, 8, 8, []( void *d, const void *s ){ *(w32_HTML_JSConfirm_t *)d = *(const u32_HTML_JSConfirm_t *)s; } },
+    { 4516, 165, 12, 12, []( void *d, const void *s ){ *(w32_HTML_FileOpenDialog_t *)d = *(const u32_HTML_FileOpenDialog_t *)s; } },
     { 4517, 132, 16, 16, []( void *d, const void *s ){ *(w32_HTML_ComboNeedsPaint_t *)d = *(const u32_HTML_ComboNeedsPaint_t *)s; } },
-    { 4521, 164, 28, 28, []( void *d, const void *s ){ *(w32_HTML_NewWindow_t_132x *)d = *(const u32_HTML_NewWindow_t_132x *)s; } },
+    { 4521, 165, 28, 28, []( void *d, const void *s ){ *(w32_HTML_NewWindow_t_132x *)d = *(const u32_HTML_NewWindow_t_132x *)s; } },
     { 4521, 132, 24, 24, []( void *d, const void *s ){ *(w32_HTML_NewWindow_t_130x *)d = *(const u32_HTML_NewWindow_t_130x *)s; } },
-    { 4523, 164, 8, 8, []( void *d, const void *s ){ *(w32_HTML_StatusText_t *)d = *(const u32_HTML_StatusText_t *)s; } },
-    { 4524, 164, 8, 8, []( void *d, const void *s ){ *(w32_HTML_ShowToolTip_t *)d = *(const u32_HTML_ShowToolTip_t *)s; } },
-    { 4525, 164, 8, 8, []( void *d, const void *s ){ *(w32_HTML_UpdateToolTip_t *)d = *(const u32_HTML_UpdateToolTip_t *)s; } },
-    { 4704, 164, 24, 20, []( void *d, const void *s ){ *(w32_SteamInventoryStartPurchaseResult_t *)d = *(const u32_SteamInventoryStartPurchaseResult_t *)s; } },
+    { 4523, 165, 8, 8, []( void *d, const void *s ){ *(w32_HTML_StatusText_t *)d = *(const u32_HTML_StatusText_t *)s; } },
+    { 4524, 165, 8, 8, []( void *d, const void *s ){ *(w32_HTML_ShowToolTip_t *)d = *(const u32_HTML_ShowToolTip_t *)s; } },
+    { 4525, 165, 8, 8, []( void *d, const void *s ){ *(w32_HTML_UpdateToolTip_t *)d = *(const u32_HTML_UpdateToolTip_t *)s; } },
+    { 4704, 165, 24, 20, []( void *d, const void *s ){ *(w32_SteamInventoryStartPurchaseResult_t *)d = *(const u32_SteamInventoryStartPurchaseResult_t *)s; } },
     { 5211, 162, 16, 12, []( void *d, const void *s ){ *(w32_RequestPlayersForGameProgressCallback_t *)d = *(const u32_RequestPlayersForGameProgressCallback_t *)s; } },
     { 5212, 162, 64, 56, []( void *d, const void *s ){ *(w32_RequestPlayersForGameResultCallback_t *)d = *(const u32_RequestPlayersForGameResultCallback_t *)s; } },
     { 5213, 162, 24, 20, []( void *d, const void *s ){ *(w32_RequestPlayersForGameFinalResultCallback_t *)d = *(const u32_RequestPlayersForGameFinalResultCallback_t *)s; } },
     { 5214, 162, 24, 20, []( void *d, const void *s ){ *(w32_SubmitPlayerResultResultCallback_t *)d = *(const u32_SubmitPlayerResultResultCallback_t *)s; } },
     { 5215, 162, 16, 12, []( void *d, const void *s ){ *(w32_EndGameResultCallback_t *)d = *(const u32_EndGameResultCallback_t *)s; } },
-    { 5301, 164, 280, 276, []( void *d, const void *s ){ *(w32_JoinPartyCallback_t *)d = *(const u32_JoinPartyCallback_t *)s; } },
-    { 5302, 164, 16, 12, []( void *d, const void *s ){ *(w32_CreateBeaconCallback_t *)d = *(const u32_CreateBeaconCallback_t *)s; } },
+    { 5301, 165, 280, 276, []( void *d, const void *s ){ *(w32_JoinPartyCallback_t *)d = *(const u32_JoinPartyCallback_t *)s; } },
+    { 5302, 165, 16, 12, []( void *d, const void *s ){ *(w32_CreateBeaconCallback_t *)d = *(const u32_CreateBeaconCallback_t *)s; } },
 };
 #endif
 #if defined(__x86_64__) || defined(__aarch64__)
 const struct callback_def wow64_callback_data[] =
 {
-    { 152, 164, 24, 16, []( void *d, const void *s ){ *(w32_MicroTxnAuthorizationResponse_t_123 *)d = *(const u64_MicroTxnAuthorizationResponse_t_123 *)s; } },
+    { 152, 165, 24, 16, []( void *d, const void *s ){ *(w32_MicroTxnAuthorizationResponse_t_123 *)d = *(const u64_MicroTxnAuthorizationResponse_t_123 *)s; } },
     { 152, 122, 24, 24, []( void *d, const void *s ){ *(w32_MicroTxnAuthorizationResponse_t_109 *)d = *(const u64_MicroTxnAuthorizationResponse_t_109 *)s; } },
-    { 209, 164, 40, 32, []( void *d, const void *s ){ *(w32_GSReputation_t_123 *)d = *(const u64_GSReputation_t_123 *)s; } },
+    { 209, 165, 40, 32, []( void *d, const void *s ){ *(w32_GSReputation_t_123 *)d = *(const u64_GSReputation_t_123 *)s; } },
     { 209, 122, 40, 40, []( void *d, const void *s ){ *(w32_GSReputation_t_108 *)d = *(const u64_GSReputation_t_108 *)s; } },
-    { 513, 164, 16, 12, []( void *d, const void *s ){ *(w32_LobbyCreated_t_123 *)d = *(const u64_LobbyCreated_t_123 *)s; } },
+    { 513, 165, 16, 12, []( void *d, const void *s ){ *(w32_LobbyCreated_t_123 *)d = *(const u64_LobbyCreated_t_123 *)s; } },
     { 513, 122, 16, 16, []( void *d, const void *s ){ *(w32_LobbyCreated_t_099u *)d = *(const u64_LobbyCreated_t_099u *)s; } },
-    { 1023, 164, 40, 36, []( void *d, const void *s ){ *(w32_FileDetailsResult_t *)d = *(const u64_FileDetailsResult_t *)s; } },
-    { 1106, 164, 32, 28, []( void *d, const void *s ){ *(w32_LeaderboardScoreUploaded_t_123 *)d = *(const u64_LeaderboardScoreUploaded_t_123 *)s; } },
+    { 1023, 165, 40, 36, []( void *d, const void *s ){ *(w32_FileDetailsResult_t *)d = *(const u64_FileDetailsResult_t *)s; } },
+    { 1106, 165, 32, 28, []( void *d, const void *s ){ *(w32_LeaderboardScoreUploaded_t_123 *)d = *(const u64_LeaderboardScoreUploaded_t_123 *)s; } },
     { 1106, 122, 32, 32, []( void *d, const void *s ){ *(w32_LeaderboardScoreUploaded_t_104 *)d = *(const u64_LeaderboardScoreUploaded_t_104 *)s; } },
-    { 1111, 164, 16, 12, []( void *d, const void *s ){ *(w32_LeaderboardUGCSet_t_123 *)d = *(const u64_LeaderboardUGCSet_t_123 *)s; } },
+    { 1111, 165, 16, 12, []( void *d, const void *s ){ *(w32_LeaderboardUGCSet_t_123 *)d = *(const u64_LeaderboardUGCSet_t_123 *)s; } },
     { 1111, 122, 16, 16, []( void *d, const void *s ){ *(w32_LeaderboardUGCSet_t_111x *)d = *(const u64_LeaderboardUGCSet_t_111x *)s; } },
     { 1112, 161, 24, 20, []( void *d, const void *s ){ *(w32_PS3TrophiesInstalled_t_123 *)d = *(const u64_PS3TrophiesInstalled_t_123 *)s; } },
     { 1112, 122, 24, 24, []( void *d, const void *s ){ *(w32_PS3TrophiesInstalled_t_112x *)d = *(const u64_PS3TrophiesInstalled_t_112x *)s; } },
-    { 1221, 164, 712, 704, []( void *d, const void *s ){ *(w32_SteamNetConnectionStatusChangedCallback_t_153a *)d = *(const u64_SteamNetConnectionStatusChangedCallback_t_153a *)s; } },
+    { 1221, 165, 712, 704, []( void *d, const void *s ){ *(w32_SteamNetConnectionStatusChangedCallback_t_153a *)d = *(const u64_SteamNetConnectionStatusChangedCallback_t_153a *)s; } },
     /*{ 1221, 152, 712, 704 },*/
-    { 1221, 151, 584, 576, []( void *d, const void *s ){ *(w32_SteamNetConnectionStatusChangedCallback_t_151 *)d = *(const u64_SteamNetConnectionStatusChangedCallback_t_151 *)s; } },
     { 1303, 151, 288, 280, []( void *d, const void *s ){ *(w32_RemoteStorageAppSyncProgress_t_123 *)d = *(const u64_RemoteStorageAppSyncProgress_t_123 *)s; } },
     { 1303, 122, 288, 288, []( void *d, const void *s ){ *(w32_RemoteStorageAppSyncProgress_t_111x *)d = *(const u64_RemoteStorageAppSyncProgress_t_111x *)s; } },
-    { 1307, 164, 280, 272, []( void *d, const void *s ){ *(w32_RemoteStorageFileShareResult_t_128x *)d = *(const u64_RemoteStorageFileShareResult_t_128x *)s; } },
+    { 1307, 165, 280, 272, []( void *d, const void *s ){ *(w32_RemoteStorageFileShareResult_t_128x *)d = *(const u64_RemoteStorageFileShareResult_t_128x *)s; } },
     { 1307, 128, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageFileShareResult_t_123 *)d = *(const u64_RemoteStorageFileShareResult_t_123 *)s; } },
     { 1307, 122, 16, 16, []( void *d, const void *s ){ *(w32_RemoteStorageFileShareResult_t_111x *)d = *(const u64_RemoteStorageFileShareResult_t_111x *)s; } },
     { 1308, 116, 40, 40, []( void *d, const void *s ){ *(w32_RemoteStorageDownloadUGCResult_t_111x *)d = *(const u64_RemoteStorageDownloadUGCResult_t_111x *)s; } },
-    { 1309, 164, 24, 16, []( void *d, const void *s ){ *(w32_RemoteStoragePublishFileResult_t_125 *)d = *(const u64_RemoteStoragePublishFileResult_t_125 *)s; } },
+    { 1309, 165, 24, 16, []( void *d, const void *s ){ *(w32_RemoteStoragePublishFileResult_t_125 *)d = *(const u64_RemoteStoragePublishFileResult_t_125 *)s; } },
     { 1309, 124, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStoragePublishFileResult_t_123 *)d = *(const u64_RemoteStoragePublishFileResult_t_123 *)s; } },
     { 1309, 122, 16, 16, []( void *d, const void *s ){ *(w32_RemoteStoragePublishFileResult_t_116x *)d = *(const u64_RemoteStoragePublishFileResult_t_116x *)s; } },
     { 1310, 117, 1744, 1744, []( void *d, const void *s ){ *(w32_RemoteStorageGetPublishedFileDetailsResult_t_116x *)d = *(const u64_RemoteStorageGetPublishedFileDetailsResult_t_116x *)s; } },
-    { 1311, 164, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageDeletePublishedFileResult_t_123 *)d = *(const u64_RemoteStorageDeletePublishedFileResult_t_123 *)s; } },
+    { 1311, 165, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageDeletePublishedFileResult_t_123 *)d = *(const u64_RemoteStorageDeletePublishedFileResult_t_123 *)s; } },
     { 1311, 122, 16, 16, []( void *d, const void *s ){ *(w32_RemoteStorageDeletePublishedFileResult_t_116x *)d = *(const u64_RemoteStorageDeletePublishedFileResult_t_116x *)s; } },
-    { 1312, 164, 416, 412, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateUserPublishedFilesResult_t_123 *)d = *(const u64_RemoteStorageEnumerateUserPublishedFilesResult_t_123 *)s; } },
+    { 1312, 165, 416, 412, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateUserPublishedFilesResult_t_123 *)d = *(const u64_RemoteStorageEnumerateUserPublishedFilesResult_t_123 *)s; } },
     { 1312, 122, 416, 416, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateUserPublishedFilesResult_t_116x *)d = *(const u64_RemoteStorageEnumerateUserPublishedFilesResult_t_116x *)s; } },
-    { 1313, 164, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageSubscribePublishedFileResult_t_123 *)d = *(const u64_RemoteStorageSubscribePublishedFileResult_t_123 *)s; } },
+    { 1313, 165, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageSubscribePublishedFileResult_t_123 *)d = *(const u64_RemoteStorageSubscribePublishedFileResult_t_123 *)s; } },
     { 1313, 122, 4, 4, []( void *d, const void *s ){ *(w32_RemoteStorageSubscribePublishedFileResult_t_116x *)d = *(const u64_RemoteStorageSubscribePublishedFileResult_t_116x *)s; } },
-    { 1314, 164, 616, 612, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateUserSubscribedFilesResult_t_123 *)d = *(const u64_RemoteStorageEnumerateUserSubscribedFilesResult_t_123 *)s; } },
+    { 1314, 165, 616, 612, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateUserSubscribedFilesResult_t_123 *)d = *(const u64_RemoteStorageEnumerateUserSubscribedFilesResult_t_123 *)s; } },
     { 1314, 122, 616, 616, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateUserSubscribedFilesResult_t_116x *)d = *(const u64_RemoteStorageEnumerateUserSubscribedFilesResult_t_116x *)s; } },
-    { 1315, 164, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageUnsubscribePublishedFileResult_t_123 *)d = *(const u64_RemoteStorageUnsubscribePublishedFileResult_t_123 *)s; } },
+    { 1315, 165, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageUnsubscribePublishedFileResult_t_123 *)d = *(const u64_RemoteStorageUnsubscribePublishedFileResult_t_123 *)s; } },
     { 1315, 122, 4, 4, []( void *d, const void *s ){ *(w32_RemoteStorageUnsubscribePublishedFileResult_t_116x *)d = *(const u64_RemoteStorageUnsubscribePublishedFileResult_t_116x *)s; } },
-    { 1316, 164, 24, 16, []( void *d, const void *s ){ *(w32_RemoteStorageUpdatePublishedFileResult_t_125 *)d = *(const u64_RemoteStorageUpdatePublishedFileResult_t_125 *)s; } },
+    { 1316, 165, 24, 16, []( void *d, const void *s ){ *(w32_RemoteStorageUpdatePublishedFileResult_t_125 *)d = *(const u64_RemoteStorageUpdatePublishedFileResult_t_125 *)s; } },
     { 1316, 124, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageUpdatePublishedFileResult_t_123 *)d = *(const u64_RemoteStorageUpdatePublishedFileResult_t_123 *)s; } },
     { 1316, 122, 16, 16, []( void *d, const void *s ){ *(w32_RemoteStorageUpdatePublishedFileResult_t_116x *)d = *(const u64_RemoteStorageUpdatePublishedFileResult_t_116x *)s; } },
-    { 1317, 164, 296, 288, []( void *d, const void *s ){ *(w32_RemoteStorageDownloadUGCResult_t_123 *)d = *(const u64_RemoteStorageDownloadUGCResult_t_123 *)s; } },
+    { 1317, 165, 296, 288, []( void *d, const void *s ){ *(w32_RemoteStorageDownloadUGCResult_t_123 *)d = *(const u64_RemoteStorageDownloadUGCResult_t_123 *)s; } },
     { 1317, 122, 296, 296, []( void *d, const void *s ){ *(w32_RemoteStorageDownloadUGCResult_t_116x *)d = *(const u64_RemoteStorageDownloadUGCResult_t_116x *)s; } },
-    { 1318, 164, 9760, 9748, []( void *d, const void *s ){ *(w32_RemoteStorageGetPublishedFileDetailsResult_t_126 *)d = *(const u64_RemoteStorageGetPublishedFileDetailsResult_t_126 *)s; } },
+    { 1318, 165, 9760, 9748, []( void *d, const void *s ){ *(w32_RemoteStorageGetPublishedFileDetailsResult_t_126 *)d = *(const u64_RemoteStorageGetPublishedFileDetailsResult_t_126 *)s; } },
     { 1318, 125, 9752, 9744, []( void *d, const void *s ){ *(w32_RemoteStorageGetPublishedFileDetailsResult_t_123 *)d = *(const u64_RemoteStorageGetPublishedFileDetailsResult_t_123 *)s; } },
     { 1318, 122, 9752, 9752, []( void *d, const void *s ){ *(w32_RemoteStorageGetPublishedFileDetailsResult_t_119x *)d = *(const u64_RemoteStorageGetPublishedFileDetailsResult_t_119x *)s; } },
     /*{ 1318, 119, 9752, 9752 },*/
     { 1318, 118, 9496, 9496, []( void *d, const void *s ){ *(w32_RemoteStorageGetPublishedFileDetailsResult_t_118 *)d = *(const u64_RemoteStorageGetPublishedFileDetailsResult_t_118 *)s; } },
-    { 1319, 164, 624, 620, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateWorkshopFilesResult_t_125 *)d = *(const u64_RemoteStorageEnumerateWorkshopFilesResult_t_125 *)s; } },
+    { 1319, 165, 624, 620, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateWorkshopFilesResult_t_125 *)d = *(const u64_RemoteStorageEnumerateWorkshopFilesResult_t_125 *)s; } },
     { 1319, 124, 616, 612, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateWorkshopFilesResult_t_123 *)d = *(const u64_RemoteStorageEnumerateWorkshopFilesResult_t_123 *)s; } },
     { 1319, 122, 616, 616, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateWorkshopFilesResult_t_119 *)d = *(const u64_RemoteStorageEnumerateWorkshopFilesResult_t_119 *)s; } },
-    { 1320, 164, 32, 28, []( void *d, const void *s ){ *(w32_RemoteStorageGetPublishedItemVoteDetailsResult_t_123 *)d = *(const u64_RemoteStorageGetPublishedItemVoteDetailsResult_t_123 *)s; } },
+    { 1320, 165, 32, 28, []( void *d, const void *s ){ *(w32_RemoteStorageGetPublishedItemVoteDetailsResult_t_123 *)d = *(const u64_RemoteStorageGetPublishedItemVoteDetailsResult_t_123 *)s; } },
     { 1320, 122, 32, 32, []( void *d, const void *s ){ *(w32_RemoteStorageGetPublishedItemVoteDetailsResult_t_119 *)d = *(const u64_RemoteStorageGetPublishedItemVoteDetailsResult_t_119 *)s; } },
-    { 1324, 164, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageUpdateUserPublishedItemVoteResult_t_123 *)d = *(const u64_RemoteStorageUpdateUserPublishedItemVoteResult_t_123 *)s; } },
+    { 1324, 165, 16, 12, []( void *d, const void *s ){ *(w32_RemoteStorageUpdateUserPublishedItemVoteResult_t_123 *)d = *(const u64_RemoteStorageUpdateUserPublishedItemVoteResult_t_123 *)s; } },
     { 1324, 122, 16, 16, []( void *d, const void *s ){ *(w32_RemoteStorageUpdateUserPublishedItemVoteResult_t_119 *)d = *(const u64_RemoteStorageUpdateUserPublishedItemVoteResult_t_119 *)s; } },
-    { 1325, 164, 24, 16, []( void *d, const void *s ){ *(w32_RemoteStorageUserVoteDetails_t_123 *)d = *(const u64_RemoteStorageUserVoteDetails_t_123 *)s; } },
+    { 1325, 165, 24, 16, []( void *d, const void *s ){ *(w32_RemoteStorageUserVoteDetails_t_123 *)d = *(const u64_RemoteStorageUserVoteDetails_t_123 *)s; } },
     { 1325, 122, 24, 24, []( void *d, const void *s ){ *(w32_RemoteStorageUserVoteDetails_t_119 *)d = *(const u64_RemoteStorageUserVoteDetails_t_119 *)s; } },
-    { 1326, 164, 416, 412, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateUserSharedWorkshopFilesResult_t_123 *)d = *(const u64_RemoteStorageEnumerateUserSharedWorkshopFilesResult_t_123 *)s; } },
+    { 1326, 165, 416, 412, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateUserSharedWorkshopFilesResult_t_123 *)d = *(const u64_RemoteStorageEnumerateUserSharedWorkshopFilesResult_t_123 *)s; } },
     { 1326, 122, 416, 416, []( void *d, const void *s ){ *(w32_RemoteStorageEnumerateUserSharedWorkshopFilesResult_t_119 *)d = *(const u64_RemoteStorageEnumerateUserSharedWorkshopFilesResult_t_119 *)s; } },
-    { 1327, 164, 24, 16, []( void *d, const void *s ){ *(w32_RemoteStorageSetUserPublishedFileActionResult_t_123 *)d = *(const u64_RemoteStorageSetUserPublishedFileActionResult_t_123 *)s; } },
+    { 1327, 165, 24, 16, []( void *d, const void *s ){ *(w32_RemoteStorageSetUserPublishedFileActionResult_t_123 *)d = *(const u64_RemoteStorageSetUserPublishedFileActionResult_t_123 *)s; } },
     { 1327, 122, 24, 24, []( void *d, const void *s ){ *(w32_RemoteStorageSetUserPublishedFileActionResult_t_119 *)d = *(const u64_RemoteStorageSetUserPublishedFileActionResult_t_119 *)s; } },
-    { 1330, 164, 24, 20, []( void *d, const void *s ){ *(w32_RemoteStoragePublishedFileUpdated_t *)d = *(const u64_RemoteStoragePublishedFileUpdated_t *)s; } },
-    { 2101, 164, 32, 24, []( void *d, const void *s ){ *(w32_HTTPRequestCompleted_t_132x *)d = *(const u64_HTTPRequestCompleted_t_132x *)s; } },
+    { 1330, 165, 24, 20, []( void *d, const void *s ){ *(w32_RemoteStoragePublishedFileUpdated_t *)d = *(const u64_RemoteStoragePublishedFileUpdated_t *)s; } },
+    { 2101, 165, 32, 24, []( void *d, const void *s ){ *(w32_HTTPRequestCompleted_t_132x *)d = *(const u64_HTTPRequestCompleted_t_132x *)s; } },
     { 2101, 132, 24, 20, []( void *d, const void *s ){ *(w32_HTTPRequestCompleted_t_123 *)d = *(const u64_HTTPRequestCompleted_t_123 *)s; } },
     { 2101, 122, 24, 24, []( void *d, const void *s ){ *(w32_HTTPRequestCompleted_t_115 *)d = *(const u64_HTTPRequestCompleted_t_115 *)s; } },
-    { 2102, 164, 16, 12, []( void *d, const void *s ){ *(w32_HTTPRequestHeadersReceived_t_123 *)d = *(const u64_HTTPRequestHeadersReceived_t_123 *)s; } },
+    { 2102, 165, 16, 12, []( void *d, const void *s ){ *(w32_HTTPRequestHeadersReceived_t_123 *)d = *(const u64_HTTPRequestHeadersReceived_t_123 *)s; } },
     { 2102, 122, 16, 16, []( void *d, const void *s ){ *(w32_HTTPRequestHeadersReceived_t_121x *)d = *(const u64_HTTPRequestHeadersReceived_t_121x *)s; } },
-    { 2103, 164, 24, 20, []( void *d, const void *s ){ *(w32_HTTPRequestDataReceived_t_123 *)d = *(const u64_HTTPRequestDataReceived_t_123 *)s; } },
+    { 2103, 165, 24, 20, []( void *d, const void *s ){ *(w32_HTTPRequestDataReceived_t_123 *)d = *(const u64_HTTPRequestDataReceived_t_123 *)s; } },
     { 2103, 122, 24, 24, []( void *d, const void *s ){ *(w32_HTTPRequestDataReceived_t_121x *)d = *(const u64_HTTPRequestDataReceived_t_121x *)s; } },
-    { 2803, 164, 40, 32, []( void *d, const void *s ){ *(w32_SteamInputConfigurationLoaded_t *)d = *(const u64_SteamInputConfigurationLoaded_t *)s; } },
-    { 2804, 164, 32, 24, []( void *d, const void *s ){ *(w32_SteamInputGamepadSlotChange_t *)d = *(const u64_SteamInputGamepadSlotChange_t *)s; } },
-    { 3402, 164, 9792, 9776, []( void *d, const void *s ){ *(w32_SteamUGCRequestUGCDetailsResult_t_160 *)d = *(const u64_SteamUGCRequestUGCDetailsResult_t_160 *)s; } },
+    { 2803, 165, 40, 32, []( void *d, const void *s ){ *(w32_SteamInputConfigurationLoaded_t *)d = *(const u64_SteamInputConfigurationLoaded_t *)s; } },
+    { 2804, 165, 32, 24, []( void *d, const void *s ){ *(w32_SteamInputGamepadSlotChange_t *)d = *(const u64_SteamInputGamepadSlotChange_t *)s; } },
+    { 3402, 165, 9792, 9776, []( void *d, const void *s ){ *(w32_SteamUGCRequestUGCDetailsResult_t_160 *)d = *(const u64_SteamUGCRequestUGCDetailsResult_t_160 *)s; } },
     { 3402, 159, 9784, 9768, []( void *d, const void *s ){ *(w32_SteamUGCRequestUGCDetailsResult_t_128x *)d = *(const u64_SteamUGCRequestUGCDetailsResult_t_128x *)s; } },
     { 3402, 129, 9776, 9764, []( void *d, const void *s ){ *(w32_SteamUGCRequestUGCDetailsResult_t_129 *)d = *(const u64_SteamUGCRequestUGCDetailsResult_t_129 *)s; } },
     { 3402, 128, 9768, 9760, []( void *d, const void *s ){ *(w32_SteamUGCRequestUGCDetailsResult_t_126 *)d = *(const u64_SteamUGCRequestUGCDetailsResult_t_126 *)s; } },
-    { 3403, 164, 24, 16, []( void *d, const void *s ){ *(w32_CreateItemResult_t *)d = *(const u64_CreateItemResult_t *)s; } },
-    { 3405, 164, 32, 28, []( void *d, const void *s ){ *(w32_ItemInstalled_t_160 *)d = *(const u64_ItemInstalled_t_160 *)s; } },
+    { 3403, 165, 24, 16, []( void *d, const void *s ){ *(w32_CreateItemResult_t *)d = *(const u64_CreateItemResult_t *)s; } },
+    { 3405, 165, 32, 28, []( void *d, const void *s ){ *(w32_ItemInstalled_t_160 *)d = *(const u64_ItemInstalled_t_160 *)s; } },
     { 3405, 159, 16, 12, []( void *d, const void *s ){ *(w32_ItemInstalled_t_130 *)d = *(const u64_ItemInstalled_t_130 *)s; } },
-    { 3406, 164, 24, 16, []( void *d, const void *s ){ *(w32_DownloadItemResult_t *)d = *(const u64_DownloadItemResult_t *)s; } },
-    { 3412, 164, 24, 20, []( void *d, const void *s ){ *(w32_AddUGCDependencyResult_t *)d = *(const u64_AddUGCDependencyResult_t *)s; } },
-    { 3413, 164, 24, 20, []( void *d, const void *s ){ *(w32_RemoveUGCDependencyResult_t *)d = *(const u64_RemoveUGCDependencyResult_t *)s; } },
-    { 3414, 164, 24, 16, []( void *d, const void *s ){ *(w32_AddAppDependencyResult_t *)d = *(const u64_AddAppDependencyResult_t *)s; } },
-    { 3415, 164, 24, 16, []( void *d, const void *s ){ *(w32_RemoveAppDependencyResult_t *)d = *(const u64_RemoveAppDependencyResult_t *)s; } },
-    { 3416, 164, 152, 148, []( void *d, const void *s ){ *(w32_GetAppDependenciesResult_t *)d = *(const u64_GetAppDependenciesResult_t *)s; } },
-    { 3417, 164, 16, 12, []( void *d, const void *s ){ *(w32_DeleteItemResult_t *)d = *(const u64_DeleteItemResult_t *)s; } },
-    { 4502, 164, 48, 52, []( void *d, const void *s ){ *(w32_HTML_NeedsPaint_t *)d = *(const u64_HTML_NeedsPaint_t *)s; } },
-    { 4503, 164, 20, 32, []( void *d, const void *s ){ *(w32_HTML_StartRequest_t *)d = *(const u64_HTML_StartRequest_t *)s; } },
-    { 4505, 164, 24, 36, []( void *d, const void *s ){ *(w32_HTML_URLChanged_t *)d = *(const u64_HTML_URLChanged_t *)s; } },
-    { 4506, 164, 12, 20, []( void *d, const void *s ){ *(w32_HTML_FinishedRequest_t *)d = *(const u64_HTML_FinishedRequest_t *)s; } },
-    { 4507, 164, 8, 12, []( void *d, const void *s ){ *(w32_HTML_OpenLinkInNewTab_t *)d = *(const u64_HTML_OpenLinkInNewTab_t *)s; } },
-    { 4508, 164, 8, 12, []( void *d, const void *s ){ *(w32_HTML_ChangedTitle_t *)d = *(const u64_HTML_ChangedTitle_t *)s; } },
-    { 4513, 164, 20, 24, []( void *d, const void *s ){ *(w32_HTML_LinkAtPosition_t *)d = *(const u64_HTML_LinkAtPosition_t *)s; } },
-    { 4514, 164, 8, 12, []( void *d, const void *s ){ *(w32_HTML_JSAlert_t *)d = *(const u64_HTML_JSAlert_t *)s; } },
-    { 4515, 164, 8, 12, []( void *d, const void *s ){ *(w32_HTML_JSConfirm_t *)d = *(const u64_HTML_JSConfirm_t *)s; } },
-    { 4516, 164, 12, 20, []( void *d, const void *s ){ *(w32_HTML_FileOpenDialog_t *)d = *(const u64_HTML_FileOpenDialog_t *)s; } },
+    { 3406, 165, 24, 16, []( void *d, const void *s ){ *(w32_DownloadItemResult_t *)d = *(const u64_DownloadItemResult_t *)s; } },
+    { 3412, 165, 24, 20, []( void *d, const void *s ){ *(w32_AddUGCDependencyResult_t *)d = *(const u64_AddUGCDependencyResult_t *)s; } },
+    { 3413, 165, 24, 20, []( void *d, const void *s ){ *(w32_RemoveUGCDependencyResult_t *)d = *(const u64_RemoveUGCDependencyResult_t *)s; } },
+    { 3414, 165, 24, 16, []( void *d, const void *s ){ *(w32_AddAppDependencyResult_t *)d = *(const u64_AddAppDependencyResult_t *)s; } },
+    { 3415, 165, 24, 16, []( void *d, const void *s ){ *(w32_RemoveAppDependencyResult_t *)d = *(const u64_RemoveAppDependencyResult_t *)s; } },
+    { 3416, 165, 152, 148, []( void *d, const void *s ){ *(w32_GetAppDependenciesResult_t *)d = *(const u64_GetAppDependenciesResult_t *)s; } },
+    { 3417, 165, 16, 12, []( void *d, const void *s ){ *(w32_DeleteItemResult_t *)d = *(const u64_DeleteItemResult_t *)s; } },
+    { 4502, 165, 48, 52, []( void *d, const void *s ){ *(w32_HTML_NeedsPaint_t *)d = *(const u64_HTML_NeedsPaint_t *)s; } },
+    { 4503, 165, 20, 32, []( void *d, const void *s ){ *(w32_HTML_StartRequest_t *)d = *(const u64_HTML_StartRequest_t *)s; } },
+    { 4505, 165, 24, 36, []( void *d, const void *s ){ *(w32_HTML_URLChanged_t *)d = *(const u64_HTML_URLChanged_t *)s; } },
+    { 4506, 165, 12, 20, []( void *d, const void *s ){ *(w32_HTML_FinishedRequest_t *)d = *(const u64_HTML_FinishedRequest_t *)s; } },
+    { 4507, 165, 8, 12, []( void *d, const void *s ){ *(w32_HTML_OpenLinkInNewTab_t *)d = *(const u64_HTML_OpenLinkInNewTab_t *)s; } },
+    { 4508, 165, 8, 12, []( void *d, const void *s ){ *(w32_HTML_ChangedTitle_t *)d = *(const u64_HTML_ChangedTitle_t *)s; } },
+    { 4513, 165, 20, 24, []( void *d, const void *s ){ *(w32_HTML_LinkAtPosition_t *)d = *(const u64_HTML_LinkAtPosition_t *)s; } },
+    { 4514, 165, 8, 12, []( void *d, const void *s ){ *(w32_HTML_JSAlert_t *)d = *(const u64_HTML_JSAlert_t *)s; } },
+    { 4515, 165, 8, 12, []( void *d, const void *s ){ *(w32_HTML_JSConfirm_t *)d = *(const u64_HTML_JSConfirm_t *)s; } },
+    { 4516, 165, 12, 20, []( void *d, const void *s ){ *(w32_HTML_FileOpenDialog_t *)d = *(const u64_HTML_FileOpenDialog_t *)s; } },
     { 4517, 132, 16, 20, []( void *d, const void *s ){ *(w32_HTML_ComboNeedsPaint_t *)d = *(const u64_HTML_ComboNeedsPaint_t *)s; } },
-    { 4521, 164, 28, 32, []( void *d, const void *s ){ *(w32_HTML_NewWindow_t_132x *)d = *(const u64_HTML_NewWindow_t_132x *)s; } },
+    { 4521, 165, 28, 32, []( void *d, const void *s ){ *(w32_HTML_NewWindow_t_132x *)d = *(const u64_HTML_NewWindow_t_132x *)s; } },
     { 4521, 132, 24, 28, []( void *d, const void *s ){ *(w32_HTML_NewWindow_t_130x *)d = *(const u64_HTML_NewWindow_t_130x *)s; } },
-    { 4523, 164, 8, 12, []( void *d, const void *s ){ *(w32_HTML_StatusText_t *)d = *(const u64_HTML_StatusText_t *)s; } },
-    { 4524, 164, 8, 12, []( void *d, const void *s ){ *(w32_HTML_ShowToolTip_t *)d = *(const u64_HTML_ShowToolTip_t *)s; } },
-    { 4525, 164, 8, 12, []( void *d, const void *s ){ *(w32_HTML_UpdateToolTip_t *)d = *(const u64_HTML_UpdateToolTip_t *)s; } },
-    { 4704, 164, 24, 20, []( void *d, const void *s ){ *(w32_SteamInventoryStartPurchaseResult_t *)d = *(const u64_SteamInventoryStartPurchaseResult_t *)s; } },
+    { 4523, 165, 8, 12, []( void *d, const void *s ){ *(w32_HTML_StatusText_t *)d = *(const u64_HTML_StatusText_t *)s; } },
+    { 4524, 165, 8, 12, []( void *d, const void *s ){ *(w32_HTML_ShowToolTip_t *)d = *(const u64_HTML_ShowToolTip_t *)s; } },
+    { 4525, 165, 8, 12, []( void *d, const void *s ){ *(w32_HTML_UpdateToolTip_t *)d = *(const u64_HTML_UpdateToolTip_t *)s; } },
+    { 4704, 165, 24, 20, []( void *d, const void *s ){ *(w32_SteamInventoryStartPurchaseResult_t *)d = *(const u64_SteamInventoryStartPurchaseResult_t *)s; } },
     { 5211, 162, 16, 12, []( void *d, const void *s ){ *(w32_RequestPlayersForGameProgressCallback_t *)d = *(const u64_RequestPlayersForGameProgressCallback_t *)s; } },
     { 5212, 162, 64, 56, []( void *d, const void *s ){ *(w32_RequestPlayersForGameResultCallback_t *)d = *(const u64_RequestPlayersForGameResultCallback_t *)s; } },
     { 5213, 162, 24, 20, []( void *d, const void *s ){ *(w32_RequestPlayersForGameFinalResultCallback_t *)d = *(const u64_RequestPlayersForGameFinalResultCallback_t *)s; } },
     { 5214, 162, 24, 20, []( void *d, const void *s ){ *(w32_SubmitPlayerResultResultCallback_t *)d = *(const u64_SubmitPlayerResultResultCallback_t *)s; } },
     { 5215, 162, 16, 12, []( void *d, const void *s ){ *(w32_EndGameResultCallback_t *)d = *(const u64_EndGameResultCallback_t *)s; } },
-    { 5301, 164, 280, 276, []( void *d, const void *s ){ *(w32_JoinPartyCallback_t *)d = *(const u64_JoinPartyCallback_t *)s; } },
-    { 5302, 164, 16, 12, []( void *d, const void *s ){ *(w32_CreateBeaconCallback_t *)d = *(const u64_CreateBeaconCallback_t *)s; } },
+    { 5301, 165, 280, 276, []( void *d, const void *s ){ *(w32_JoinPartyCallback_t *)d = *(const u64_JoinPartyCallback_t *)s; } },
+    { 5302, 165, 16, 12, []( void *d, const void *s ){ *(w32_CreateBeaconCallback_t *)d = *(const u64_CreateBeaconCallback_t *)s; } },
 };
 const struct callback_def callback_data[] =
 {
-    { 152, 164, 24, 16, []( void *d, const void *s ){ *(w64_MicroTxnAuthorizationResponse_t_123 *)d = *(const u64_MicroTxnAuthorizationResponse_t_123 *)s; } },
+    { 152, 165, 24, 16, []( void *d, const void *s ){ *(w64_MicroTxnAuthorizationResponse_t_123 *)d = *(const u64_MicroTxnAuthorizationResponse_t_123 *)s; } },
     { 152, 122, 24, 24, []( void *d, const void *s ){ *(w64_MicroTxnAuthorizationResponse_t_109 *)d = *(const u64_MicroTxnAuthorizationResponse_t_109 *)s; } },
-    { 209, 164, 40, 32, []( void *d, const void *s ){ *(w64_GSReputation_t_123 *)d = *(const u64_GSReputation_t_123 *)s; } },
+    { 209, 165, 40, 32, []( void *d, const void *s ){ *(w64_GSReputation_t_123 *)d = *(const u64_GSReputation_t_123 *)s; } },
     { 209, 122, 40, 40, []( void *d, const void *s ){ *(w64_GSReputation_t_108 *)d = *(const u64_GSReputation_t_108 *)s; } },
-    { 513, 164, 16, 12, []( void *d, const void *s ){ *(w64_LobbyCreated_t_123 *)d = *(const u64_LobbyCreated_t_123 *)s; } },
+    { 513, 165, 16, 12, []( void *d, const void *s ){ *(w64_LobbyCreated_t_123 *)d = *(const u64_LobbyCreated_t_123 *)s; } },
     { 513, 122, 16, 16, []( void *d, const void *s ){ *(w64_LobbyCreated_t_099u *)d = *(const u64_LobbyCreated_t_099u *)s; } },
-    { 1023, 164, 40, 36, []( void *d, const void *s ){ *(w64_FileDetailsResult_t *)d = *(const u64_FileDetailsResult_t *)s; } },
-    { 1106, 164, 32, 28, []( void *d, const void *s ){ *(w64_LeaderboardScoreUploaded_t_123 *)d = *(const u64_LeaderboardScoreUploaded_t_123 *)s; } },
+    { 1023, 165, 40, 36, []( void *d, const void *s ){ *(w64_FileDetailsResult_t *)d = *(const u64_FileDetailsResult_t *)s; } },
+    { 1106, 165, 32, 28, []( void *d, const void *s ){ *(w64_LeaderboardScoreUploaded_t_123 *)d = *(const u64_LeaderboardScoreUploaded_t_123 *)s; } },
     { 1106, 122, 32, 32, []( void *d, const void *s ){ *(w64_LeaderboardScoreUploaded_t_104 *)d = *(const u64_LeaderboardScoreUploaded_t_104 *)s; } },
-    { 1111, 164, 16, 12, []( void *d, const void *s ){ *(w64_LeaderboardUGCSet_t_123 *)d = *(const u64_LeaderboardUGCSet_t_123 *)s; } },
+    { 1111, 165, 16, 12, []( void *d, const void *s ){ *(w64_LeaderboardUGCSet_t_123 *)d = *(const u64_LeaderboardUGCSet_t_123 *)s; } },
     { 1111, 122, 16, 16, []( void *d, const void *s ){ *(w64_LeaderboardUGCSet_t_111x *)d = *(const u64_LeaderboardUGCSet_t_111x *)s; } },
     { 1112, 161, 24, 20, []( void *d, const void *s ){ *(w64_PS3TrophiesInstalled_t_123 *)d = *(const u64_PS3TrophiesInstalled_t_123 *)s; } },
     { 1112, 122, 24, 24, []( void *d, const void *s ){ *(w64_PS3TrophiesInstalled_t_112x *)d = *(const u64_PS3TrophiesInstalled_t_112x *)s; } },
-    { 1221, 164, 712, 704, []( void *d, const void *s ){ *(w64_SteamNetConnectionStatusChangedCallback_t_153a *)d = *(const u64_SteamNetConnectionStatusChangedCallback_t_153a *)s; } },
+    { 1221, 165, 712, 704, []( void *d, const void *s ){ *(w64_SteamNetConnectionStatusChangedCallback_t_153a *)d = *(const u64_SteamNetConnectionStatusChangedCallback_t_153a *)s; } },
     /*{ 1221, 152, 712, 704 },*/
-    { 1221, 151, 584, 576, []( void *d, const void *s ){ *(w64_SteamNetConnectionStatusChangedCallback_t_151 *)d = *(const u64_SteamNetConnectionStatusChangedCallback_t_151 *)s; } },
     { 1303, 151, 288, 280, []( void *d, const void *s ){ *(w64_RemoteStorageAppSyncProgress_t_123 *)d = *(const u64_RemoteStorageAppSyncProgress_t_123 *)s; } },
     { 1303, 122, 288, 288, []( void *d, const void *s ){ *(w64_RemoteStorageAppSyncProgress_t_111x *)d = *(const u64_RemoteStorageAppSyncProgress_t_111x *)s; } },
-    { 1307, 164, 280, 272, []( void *d, const void *s ){ *(w64_RemoteStorageFileShareResult_t_128x *)d = *(const u64_RemoteStorageFileShareResult_t_128x *)s; } },
+    { 1307, 165, 280, 272, []( void *d, const void *s ){ *(w64_RemoteStorageFileShareResult_t_128x *)d = *(const u64_RemoteStorageFileShareResult_t_128x *)s; } },
     { 1307, 128, 16, 12, []( void *d, const void *s ){ *(w64_RemoteStorageFileShareResult_t_123 *)d = *(const u64_RemoteStorageFileShareResult_t_123 *)s; } },
     { 1307, 122, 16, 16, []( void *d, const void *s ){ *(w64_RemoteStorageFileShareResult_t_111x *)d = *(const u64_RemoteStorageFileShareResult_t_111x *)s; } },
     { 1308, 116, 40, 40, []( void *d, const void *s ){ *(w64_RemoteStorageDownloadUGCResult_t_111x *)d = *(const u64_RemoteStorageDownloadUGCResult_t_111x *)s; } },
-    { 1309, 164, 24, 16, []( void *d, const void *s ){ *(w64_RemoteStoragePublishFileResult_t_125 *)d = *(const u64_RemoteStoragePublishFileResult_t_125 *)s; } },
+    { 1309, 165, 24, 16, []( void *d, const void *s ){ *(w64_RemoteStoragePublishFileResult_t_125 *)d = *(const u64_RemoteStoragePublishFileResult_t_125 *)s; } },
     { 1309, 124, 16, 12, []( void *d, const void *s ){ *(w64_RemoteStoragePublishFileResult_t_123 *)d = *(const u64_RemoteStoragePublishFileResult_t_123 *)s; } },
     { 1309, 122, 16, 16, []( void *d, const void *s ){ *(w64_RemoteStoragePublishFileResult_t_116x *)d = *(const u64_RemoteStoragePublishFileResult_t_116x *)s; } },
     { 1310, 117, 1744, 1744, []( void *d, const void *s ){ *(w64_RemoteStorageGetPublishedFileDetailsResult_t_116x *)d = *(const u64_RemoteStorageGetPublishedFileDetailsResult_t_116x *)s; } },
-    { 1311, 164, 16, 12, []( void *d, const void *s ){ *(w64_RemoteStorageDeletePublishedFileResult_t_123 *)d = *(const u64_RemoteStorageDeletePublishedFileResult_t_123 *)s; } },
+    { 1311, 165, 16, 12, []( void *d, const void *s ){ *(w64_RemoteStorageDeletePublishedFileResult_t_123 *)d = *(const u64_RemoteStorageDeletePublishedFileResult_t_123 *)s; } },
     { 1311, 122, 16, 16, []( void *d, const void *s ){ *(w64_RemoteStorageDeletePublishedFileResult_t_116x *)d = *(const u64_RemoteStorageDeletePublishedFileResult_t_116x *)s; } },
-    { 1312, 164, 416, 412, []( void *d, const void *s ){ *(w64_RemoteStorageEnumerateUserPublishedFilesResult_t_123 *)d = *(const u64_RemoteStorageEnumerateUserPublishedFilesResult_t_123 *)s; } },
+    { 1312, 165, 416, 412, []( void *d, const void *s ){ *(w64_RemoteStorageEnumerateUserPublishedFilesResult_t_123 *)d = *(const u64_RemoteStorageEnumerateUserPublishedFilesResult_t_123 *)s; } },
     { 1312, 122, 416, 416, []( void *d, const void *s ){ *(w64_RemoteStorageEnumerateUserPublishedFilesResult_t_116x *)d = *(const u64_RemoteStorageEnumerateUserPublishedFilesResult_t_116x *)s; } },
-    { 1313, 164, 16, 12, []( void *d, const void *s ){ *(w64_RemoteStorageSubscribePublishedFileResult_t_123 *)d = *(const u64_RemoteStorageSubscribePublishedFileResult_t_123 *)s; } },
+    { 1313, 165, 16, 12, []( void *d, const void *s ){ *(w64_RemoteStorageSubscribePublishedFileResult_t_123 *)d = *(const u64_RemoteStorageSubscribePublishedFileResult_t_123 *)s; } },
     { 1313, 122, 4, 4, []( void *d, const void *s ){ *(w64_RemoteStorageSubscribePublishedFileResult_t_116x *)d = *(const u64_RemoteStorageSubscribePublishedFileResult_t_116x *)s; } },
-    { 1314, 164, 616, 612, []( void *d, const void *s ){ *(w64_RemoteStorageEnumerateUserSubscribedFilesResult_t_123 *)d = *(const u64_RemoteStorageEnumerateUserSubscribedFilesResult_t_123 *)s; } },
+    { 1314, 165, 616, 612, []( void *d, const void *s ){ *(w64_RemoteStorageEnumerateUserSubscribedFilesResult_t_123 *)d = *(const u64_RemoteStorageEnumerateUserSubscribedFilesResult_t_123 *)s; } },
     { 1314, 122, 616, 616, []( void *d, const void *s ){ *(w64_RemoteStorageEnumerateUserSubscribedFilesResult_t_116x *)d = *(const u64_RemoteStorageEnumerateUserSubscribedFilesResult_t_116x *)s; } },
-    { 1315, 164, 16, 12, []( void *d, const void *s ){ *(w64_RemoteStorageUnsubscribePublishedFileResult_t_123 *)d = *(const u64_RemoteStorageUnsubscribePublishedFileResult_t_123 *)s; } },
+    { 1315, 165, 16, 12, []( void *d, const void *s ){ *(w64_RemoteStorageUnsubscribePublishedFileResult_t_123 *)d = *(const u64_RemoteStorageUnsubscribePublishedFileResult_t_123 *)s; } },
     { 1315, 122, 4, 4, []( void *d, const void *s ){ *(w64_RemoteStorageUnsubscribePublishedFileResult_t_116x *)d = *(const u64_RemoteStorageUnsubscribePublishedFileResult_t_116x *)s; } },
-    { 1316, 164, 24, 16, []( void *d, const void *s ){ *(w64_RemoteStorageUpdatePublishedFileResult_t_125 *)d = *(const u64_RemoteStorageUpdatePublishedFileResult_t_125 *)s; } },
+    { 1316, 165, 24, 16, []( void *d, const void *s ){ *(w64_RemoteStorageUpdatePublishedFileResult_t_125 *)d = *(const u64_RemoteStorageUpdatePublishedFileResult_t_125 *)s; } },
     { 1316, 124, 16, 12, []( void *d, const void *s ){ *(w64_RemoteStorageUpdatePublishedFileResult_t_123 *)d = *(const u64_RemoteStorageUpdatePublishedFileResult_t_123 *)s; } },
     { 1316, 122, 16, 16, []( void *d, const void *s ){ *(w64_RemoteStorageUpdatePublishedFileResult_t_116x *)d = *(const u64_RemoteStorageUpdatePublishedFileResult_t_116x *)s; } },
-    { 1317, 164, 296, 288, []( void *d, const void *s ){ *(w64_RemoteStorageDownloadUGCResult_t_123 *)d = *(const u64_RemoteStorageDownloadUGCResult_t_123 *)s; } },
+    { 1317, 165, 296, 288, []( void *d, const void *s ){ *(w64_RemoteStorageDownloadUGCResult_t_123 *)d = *(const u64_RemoteStorageDownloadUGCResult_t_123 *)s; } },
     { 1317, 122, 296, 296, []( void *d, const void *s ){ *(w64_RemoteStorageDownloadUGCResult_t_116x *)d = *(const u64_RemoteStorageDownloadUGCResult_t_116x *)s; } },
-    { 1318, 164, 9760, 9748, []( void *d, const void *s ){ *(w64_RemoteStorageGetPublishedFileDetailsResult_t_126 *)d = *(const u64_RemoteStorageGetPublishedFileDetailsResult_t_126 *)s; } },
+    { 1318, 165, 9760, 9748, []( void *d, const void *s ){ *(w64_RemoteStorageGetPublishedFileDetailsResult_t_126 *)d = *(const u64_RemoteStorageGetPublishedFileDetailsResult_t_126 *)s; } },
     { 1318, 125, 9752, 9744, []( void *d, const void *s ){ *(w64_RemoteStorageGetPublishedFileDetailsResult_t_123 *)d = *(const u64_RemoteStorageGetPublishedFileDetailsResult_t_123 *)s; } },
     { 1318, 122, 9752, 9752, []( void *d, const void *s ){ *(w64_RemoteStorageGetPublishedFileDetailsResult_t_119x *)d = *(const u64_RemoteStorageGetPublishedFileDetailsResult_t_119x *)s; } },
     /*{ 1318, 119, 9752, 9752 },*/
     { 1318, 118, 9496, 9496, []( void *d, const void *s ){ *(w64_RemoteStorageGetPublishedFileDetailsResult_t_118 *)d = *(const u64_RemoteStorageGetPublishedFileDetailsResult_t_118 *)s; } },
-    { 1319, 164, 624, 620, []( void *d, const void *s ){ *(w64_RemoteStorageEnumerateWorkshopFilesResult_t_125 *)d = *(const u64_RemoteStorageEnumerateWorkshopFilesResult_t_125 *)s; } },
+    { 1319, 165, 624, 620, []( void *d, const void *s ){ *(w64_RemoteStorageEnumerateWorkshopFilesResult_t_125 *)d = *(const u64_RemoteStorageEnumerateWorkshopFilesResult_t_125 *)s; } },
     { 1319, 124, 616, 612, []( void *d, const void *s ){ *(w64_RemoteStorageEnumerateWorkshopFilesResult_t_123 *)d = *(const u64_RemoteStorageEnumerateWorkshopFilesResult_t_123 *)s; } },
     { 1319, 122, 616, 616, []( void *d, const void *s ){ *(w64_RemoteStorageEnumerateWorkshopFilesResult_t_119 *)d = *(const u64_RemoteStorageEnumerateWorkshopFilesResult_t_119 *)s; } },
-    { 1320, 164, 32, 28, []( void *d, const void *s ){ *(w64_RemoteStorageGetPublishedItemVoteDetailsResult_t_123 *)d = *(const u64_RemoteStorageGetPublishedItemVoteDetailsResult_t_123 *)s; } },
+    { 1320, 165, 32, 28, []( void *d, const void *s ){ *(w64_RemoteStorageGetPublishedItemVoteDetailsResult_t_123 *)d = *(const u64_RemoteStorageGetPublishedItemVoteDetailsResult_t_123 *)s; } },
     { 1320, 122, 32, 32, []( void *d, const void *s ){ *(w64_RemoteStorageGetPublishedItemVoteDetailsResult_t_119 *)d = *(const u64_RemoteStorageGetPublishedItemVoteDetailsResult_t_119 *)s; } },
-    { 1324, 164, 16, 12, []( void *d, const void *s ){ *(w64_RemoteStorageUpdateUserPublishedItemVoteResult_t_123 *)d = *(const u64_RemoteStorageUpdateUserPublishedItemVoteResult_t_123 *)s; } },
+    { 1324, 165, 16, 12, []( void *d, const void *s ){ *(w64_RemoteStorageUpdateUserPublishedItemVoteResult_t_123 *)d = *(const u64_RemoteStorageUpdateUserPublishedItemVoteResult_t_123 *)s; } },
     { 1324, 122, 16, 16, []( void *d, const void *s ){ *(w64_RemoteStorageUpdateUserPublishedItemVoteResult_t_119 *)d = *(const u64_RemoteStorageUpdateUserPublishedItemVoteResult_t_119 *)s; } },
-    { 1325, 164, 24, 16, []( void *d, const void *s ){ *(w64_RemoteStorageUserVoteDetails_t_123 *)d = *(const u64_RemoteStorageUserVoteDetails_t_123 *)s; } },
+    { 1325, 165, 24, 16, []( void *d, const void *s ){ *(w64_RemoteStorageUserVoteDetails_t_123 *)d = *(const u64_RemoteStorageUserVoteDetails_t_123 *)s; } },
     { 1325, 122, 24, 24, []( void *d, const void *s ){ *(w64_RemoteStorageUserVoteDetails_t_119 *)d = *(const u64_RemoteStorageUserVoteDetails_t_119 *)s; } },
-    { 1326, 164, 416, 412, []( void *d, const void *s ){ *(w64_RemoteStorageEnumerateUserSharedWorkshopFilesResult_t_123 *)d = *(const u64_RemoteStorageEnumerateUserSharedWorkshopFilesResult_t_123 *)s; } },
+    { 1326, 165, 416, 412, []( void *d, const void *s ){ *(w64_RemoteStorageEnumerateUserSharedWorkshopFilesResult_t_123 *)d = *(const u64_RemoteStorageEnumerateUserSharedWorkshopFilesResult_t_123 *)s; } },
     { 1326, 122, 416, 416, []( void *d, const void *s ){ *(w64_RemoteStorageEnumerateUserSharedWorkshopFilesResult_t_119 *)d = *(const u64_RemoteStorageEnumerateUserSharedWorkshopFilesResult_t_119 *)s; } },
-    { 1327, 164, 24, 16, []( void *d, const void *s ){ *(w64_RemoteStorageSetUserPublishedFileActionResult_t_123 *)d = *(const u64_RemoteStorageSetUserPublishedFileActionResult_t_123 *)s; } },
+    { 1327, 165, 24, 16, []( void *d, const void *s ){ *(w64_RemoteStorageSetUserPublishedFileActionResult_t_123 *)d = *(const u64_RemoteStorageSetUserPublishedFileActionResult_t_123 *)s; } },
     { 1327, 122, 24, 24, []( void *d, const void *s ){ *(w64_RemoteStorageSetUserPublishedFileActionResult_t_119 *)d = *(const u64_RemoteStorageSetUserPublishedFileActionResult_t_119 *)s; } },
-    { 1330, 164, 24, 20, []( void *d, const void *s ){ *(w64_RemoteStoragePublishedFileUpdated_t *)d = *(const u64_RemoteStoragePublishedFileUpdated_t *)s; } },
-    { 2101, 164, 32, 24, []( void *d, const void *s ){ *(w64_HTTPRequestCompleted_t_132x *)d = *(const u64_HTTPRequestCompleted_t_132x *)s; } },
+    { 1330, 165, 24, 20, []( void *d, const void *s ){ *(w64_RemoteStoragePublishedFileUpdated_t *)d = *(const u64_RemoteStoragePublishedFileUpdated_t *)s; } },
+    { 2101, 165, 32, 24, []( void *d, const void *s ){ *(w64_HTTPRequestCompleted_t_132x *)d = *(const u64_HTTPRequestCompleted_t_132x *)s; } },
     { 2101, 132, 24, 20, []( void *d, const void *s ){ *(w64_HTTPRequestCompleted_t_123 *)d = *(const u64_HTTPRequestCompleted_t_123 *)s; } },
     { 2101, 122, 24, 24, []( void *d, const void *s ){ *(w64_HTTPRequestCompleted_t_115 *)d = *(const u64_HTTPRequestCompleted_t_115 *)s; } },
-    { 2102, 164, 16, 12, []( void *d, const void *s ){ *(w64_HTTPRequestHeadersReceived_t_123 *)d = *(const u64_HTTPRequestHeadersReceived_t_123 *)s; } },
+    { 2102, 165, 16, 12, []( void *d, const void *s ){ *(w64_HTTPRequestHeadersReceived_t_123 *)d = *(const u64_HTTPRequestHeadersReceived_t_123 *)s; } },
     { 2102, 122, 16, 16, []( void *d, const void *s ){ *(w64_HTTPRequestHeadersReceived_t_121x *)d = *(const u64_HTTPRequestHeadersReceived_t_121x *)s; } },
-    { 2103, 164, 24, 20, []( void *d, const void *s ){ *(w64_HTTPRequestDataReceived_t_123 *)d = *(const u64_HTTPRequestDataReceived_t_123 *)s; } },
+    { 2103, 165, 24, 20, []( void *d, const void *s ){ *(w64_HTTPRequestDataReceived_t_123 *)d = *(const u64_HTTPRequestDataReceived_t_123 *)s; } },
     { 2103, 122, 24, 24, []( void *d, const void *s ){ *(w64_HTTPRequestDataReceived_t_121x *)d = *(const u64_HTTPRequestDataReceived_t_121x *)s; } },
-    { 2803, 164, 40, 32, []( void *d, const void *s ){ *(w64_SteamInputConfigurationLoaded_t *)d = *(const u64_SteamInputConfigurationLoaded_t *)s; } },
-    { 2804, 164, 32, 24, []( void *d, const void *s ){ *(w64_SteamInputGamepadSlotChange_t *)d = *(const u64_SteamInputGamepadSlotChange_t *)s; } },
-    { 3402, 164, 9792, 9776, []( void *d, const void *s ){ *(w64_SteamUGCRequestUGCDetailsResult_t_160 *)d = *(const u64_SteamUGCRequestUGCDetailsResult_t_160 *)s; } },
+    { 2803, 165, 40, 32, []( void *d, const void *s ){ *(w64_SteamInputConfigurationLoaded_t *)d = *(const u64_SteamInputConfigurationLoaded_t *)s; } },
+    { 2804, 165, 32, 24, []( void *d, const void *s ){ *(w64_SteamInputGamepadSlotChange_t *)d = *(const u64_SteamInputGamepadSlotChange_t *)s; } },
+    { 3402, 165, 9792, 9776, []( void *d, const void *s ){ *(w64_SteamUGCRequestUGCDetailsResult_t_160 *)d = *(const u64_SteamUGCRequestUGCDetailsResult_t_160 *)s; } },
     { 3402, 159, 9784, 9768, []( void *d, const void *s ){ *(w64_SteamUGCRequestUGCDetailsResult_t_128x *)d = *(const u64_SteamUGCRequestUGCDetailsResult_t_128x *)s; } },
     { 3402, 129, 9776, 9764, []( void *d, const void *s ){ *(w64_SteamUGCRequestUGCDetailsResult_t_129 *)d = *(const u64_SteamUGCRequestUGCDetailsResult_t_129 *)s; } },
     { 3402, 128, 9768, 9760, []( void *d, const void *s ){ *(w64_SteamUGCRequestUGCDetailsResult_t_126 *)d = *(const u64_SteamUGCRequestUGCDetailsResult_t_126 *)s; } },
-    { 3403, 164, 24, 16, []( void *d, const void *s ){ *(w64_CreateItemResult_t *)d = *(const u64_CreateItemResult_t *)s; } },
-    { 3405, 164, 32, 28, []( void *d, const void *s ){ *(w64_ItemInstalled_t_160 *)d = *(const u64_ItemInstalled_t_160 *)s; } },
+    { 3403, 165, 24, 16, []( void *d, const void *s ){ *(w64_CreateItemResult_t *)d = *(const u64_CreateItemResult_t *)s; } },
+    { 3405, 165, 32, 28, []( void *d, const void *s ){ *(w64_ItemInstalled_t_160 *)d = *(const u64_ItemInstalled_t_160 *)s; } },
     { 3405, 159, 16, 12, []( void *d, const void *s ){ *(w64_ItemInstalled_t_130 *)d = *(const u64_ItemInstalled_t_130 *)s; } },
-    { 3406, 164, 24, 16, []( void *d, const void *s ){ *(w64_DownloadItemResult_t *)d = *(const u64_DownloadItemResult_t *)s; } },
-    { 3412, 164, 24, 20, []( void *d, const void *s ){ *(w64_AddUGCDependencyResult_t *)d = *(const u64_AddUGCDependencyResult_t *)s; } },
-    { 3413, 164, 24, 20, []( void *d, const void *s ){ *(w64_RemoveUGCDependencyResult_t *)d = *(const u64_RemoveUGCDependencyResult_t *)s; } },
-    { 3414, 164, 24, 16, []( void *d, const void *s ){ *(w64_AddAppDependencyResult_t *)d = *(const u64_AddAppDependencyResult_t *)s; } },
-    { 3415, 164, 24, 16, []( void *d, const void *s ){ *(w64_RemoveAppDependencyResult_t *)d = *(const u64_RemoveAppDependencyResult_t *)s; } },
-    { 3416, 164, 152, 148, []( void *d, const void *s ){ *(w64_GetAppDependenciesResult_t *)d = *(const u64_GetAppDependenciesResult_t *)s; } },
-    { 3417, 164, 16, 12, []( void *d, const void *s ){ *(w64_DeleteItemResult_t *)d = *(const u64_DeleteItemResult_t *)s; } },
-    { 4502, 164, 56, 52, []( void *d, const void *s ){ *(w64_HTML_NeedsPaint_t *)d = *(const u64_HTML_NeedsPaint_t *)s; } },
-    { 4503, 164, 40, 32, []( void *d, const void *s ){ *(w64_HTML_StartRequest_t *)d = *(const u64_HTML_StartRequest_t *)s; } },
-    { 4505, 164, 48, 36, []( void *d, const void *s ){ *(w64_HTML_URLChanged_t *)d = *(const u64_HTML_URLChanged_t *)s; } },
-    { 4506, 164, 24, 20, []( void *d, const void *s ){ *(w64_HTML_FinishedRequest_t *)d = *(const u64_HTML_FinishedRequest_t *)s; } },
-    { 4507, 164, 16, 12, []( void *d, const void *s ){ *(w64_HTML_OpenLinkInNewTab_t *)d = *(const u64_HTML_OpenLinkInNewTab_t *)s; } },
-    { 4508, 164, 16, 12, []( void *d, const void *s ){ *(w64_HTML_ChangedTitle_t *)d = *(const u64_HTML_ChangedTitle_t *)s; } },
-    { 4513, 164, 32, 24, []( void *d, const void *s ){ *(w64_HTML_LinkAtPosition_t *)d = *(const u64_HTML_LinkAtPosition_t *)s; } },
-    { 4514, 164, 16, 12, []( void *d, const void *s ){ *(w64_HTML_JSAlert_t *)d = *(const u64_HTML_JSAlert_t *)s; } },
-    { 4515, 164, 16, 12, []( void *d, const void *s ){ *(w64_HTML_JSConfirm_t *)d = *(const u64_HTML_JSConfirm_t *)s; } },
-    { 4516, 164, 24, 20, []( void *d, const void *s ){ *(w64_HTML_FileOpenDialog_t *)d = *(const u64_HTML_FileOpenDialog_t *)s; } },
+    { 3406, 165, 24, 16, []( void *d, const void *s ){ *(w64_DownloadItemResult_t *)d = *(const u64_DownloadItemResult_t *)s; } },
+    { 3412, 165, 24, 20, []( void *d, const void *s ){ *(w64_AddUGCDependencyResult_t *)d = *(const u64_AddUGCDependencyResult_t *)s; } },
+    { 3413, 165, 24, 20, []( void *d, const void *s ){ *(w64_RemoveUGCDependencyResult_t *)d = *(const u64_RemoveUGCDependencyResult_t *)s; } },
+    { 3414, 165, 24, 16, []( void *d, const void *s ){ *(w64_AddAppDependencyResult_t *)d = *(const u64_AddAppDependencyResult_t *)s; } },
+    { 3415, 165, 24, 16, []( void *d, const void *s ){ *(w64_RemoveAppDependencyResult_t *)d = *(const u64_RemoveAppDependencyResult_t *)s; } },
+    { 3416, 165, 152, 148, []( void *d, const void *s ){ *(w64_GetAppDependenciesResult_t *)d = *(const u64_GetAppDependenciesResult_t *)s; } },
+    { 3417, 165, 16, 12, []( void *d, const void *s ){ *(w64_DeleteItemResult_t *)d = *(const u64_DeleteItemResult_t *)s; } },
+    { 4502, 165, 56, 52, []( void *d, const void *s ){ *(w64_HTML_NeedsPaint_t *)d = *(const u64_HTML_NeedsPaint_t *)s; } },
+    { 4503, 165, 40, 32, []( void *d, const void *s ){ *(w64_HTML_StartRequest_t *)d = *(const u64_HTML_StartRequest_t *)s; } },
+    { 4505, 165, 48, 36, []( void *d, const void *s ){ *(w64_HTML_URLChanged_t *)d = *(const u64_HTML_URLChanged_t *)s; } },
+    { 4506, 165, 24, 20, []( void *d, const void *s ){ *(w64_HTML_FinishedRequest_t *)d = *(const u64_HTML_FinishedRequest_t *)s; } },
+    { 4507, 165, 16, 12, []( void *d, const void *s ){ *(w64_HTML_OpenLinkInNewTab_t *)d = *(const u64_HTML_OpenLinkInNewTab_t *)s; } },
+    { 4508, 165, 16, 12, []( void *d, const void *s ){ *(w64_HTML_ChangedTitle_t *)d = *(const u64_HTML_ChangedTitle_t *)s; } },
+    { 4513, 165, 32, 24, []( void *d, const void *s ){ *(w64_HTML_LinkAtPosition_t *)d = *(const u64_HTML_LinkAtPosition_t *)s; } },
+    { 4514, 165, 16, 12, []( void *d, const void *s ){ *(w64_HTML_JSAlert_t *)d = *(const u64_HTML_JSAlert_t *)s; } },
+    { 4515, 165, 16, 12, []( void *d, const void *s ){ *(w64_HTML_JSConfirm_t *)d = *(const u64_HTML_JSConfirm_t *)s; } },
+    { 4516, 165, 24, 20, []( void *d, const void *s ){ *(w64_HTML_FileOpenDialog_t *)d = *(const u64_HTML_FileOpenDialog_t *)s; } },
     { 4517, 132, 24, 20, []( void *d, const void *s ){ *(w64_HTML_ComboNeedsPaint_t *)d = *(const u64_HTML_ComboNeedsPaint_t *)s; } },
-    { 4521, 164, 40, 32, []( void *d, const void *s ){ *(w64_HTML_NewWindow_t_132x *)d = *(const u64_HTML_NewWindow_t_132x *)s; } },
+    { 4521, 165, 40, 32, []( void *d, const void *s ){ *(w64_HTML_NewWindow_t_132x *)d = *(const u64_HTML_NewWindow_t_132x *)s; } },
     { 4521, 132, 32, 28, []( void *d, const void *s ){ *(w64_HTML_NewWindow_t_130x *)d = *(const u64_HTML_NewWindow_t_130x *)s; } },
-    { 4523, 164, 16, 12, []( void *d, const void *s ){ *(w64_HTML_StatusText_t *)d = *(const u64_HTML_StatusText_t *)s; } },
-    { 4524, 164, 16, 12, []( void *d, const void *s ){ *(w64_HTML_ShowToolTip_t *)d = *(const u64_HTML_ShowToolTip_t *)s; } },
-    { 4525, 164, 16, 12, []( void *d, const void *s ){ *(w64_HTML_UpdateToolTip_t *)d = *(const u64_HTML_UpdateToolTip_t *)s; } },
-    { 4704, 164, 24, 20, []( void *d, const void *s ){ *(w64_SteamInventoryStartPurchaseResult_t *)d = *(const u64_SteamInventoryStartPurchaseResult_t *)s; } },
+    { 4523, 165, 16, 12, []( void *d, const void *s ){ *(w64_HTML_StatusText_t *)d = *(const u64_HTML_StatusText_t *)s; } },
+    { 4524, 165, 16, 12, []( void *d, const void *s ){ *(w64_HTML_ShowToolTip_t *)d = *(const u64_HTML_ShowToolTip_t *)s; } },
+    { 4525, 165, 16, 12, []( void *d, const void *s ){ *(w64_HTML_UpdateToolTip_t *)d = *(const u64_HTML_UpdateToolTip_t *)s; } },
+    { 4704, 165, 24, 20, []( void *d, const void *s ){ *(w64_SteamInventoryStartPurchaseResult_t *)d = *(const u64_SteamInventoryStartPurchaseResult_t *)s; } },
     { 5211, 162, 16, 12, []( void *d, const void *s ){ *(w64_RequestPlayersForGameProgressCallback_t *)d = *(const u64_RequestPlayersForGameProgressCallback_t *)s; } },
     { 5212, 162, 64, 56, []( void *d, const void *s ){ *(w64_RequestPlayersForGameResultCallback_t *)d = *(const u64_RequestPlayersForGameResultCallback_t *)s; } },
     { 5213, 162, 24, 20, []( void *d, const void *s ){ *(w64_RequestPlayersForGameFinalResultCallback_t *)d = *(const u64_RequestPlayersForGameFinalResultCallback_t *)s; } },
     { 5214, 162, 24, 20, []( void *d, const void *s ){ *(w64_SubmitPlayerResultResultCallback_t *)d = *(const u64_SubmitPlayerResultResultCallback_t *)s; } },
     { 5215, 162, 16, 12, []( void *d, const void *s ){ *(w64_EndGameResultCallback_t *)d = *(const u64_EndGameResultCallback_t *)s; } },
-    { 5301, 164, 280, 276, []( void *d, const void *s ){ *(w64_JoinPartyCallback_t *)d = *(const u64_JoinPartyCallback_t *)s; } },
-    { 5302, 164, 16, 12, []( void *d, const void *s ){ *(w64_CreateBeaconCallback_t *)d = *(const u64_CreateBeaconCallback_t *)s; } },
+    { 5301, 165, 280, 276, []( void *d, const void *s ){ *(w64_JoinPartyCallback_t *)d = *(const u64_JoinPartyCallback_t *)s; } },
+    { 5302, 165, 16, 12, []( void *d, const void *s ){ *(w64_CreateBeaconCallback_t *)d = *(const u64_CreateBeaconCallback_t *)s; } },
 };
 #endif
 const unsigned int wow64_callback_data_size = ARRAY_SIZE(wow64_callback_data);

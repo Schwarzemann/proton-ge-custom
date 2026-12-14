@@ -27,9 +27,9 @@ SHELL := /bin/bash
 TARGET_ARCH ?= x86_64
 
 ifeq ($(TARGET_ARCH),x86_64)
-	STEAMRT_IMAGE ?= registry.gitlab.steamos.cloud/proton/steamrt4/sdk/x86_64:4.0.20260331.220802-0
+	STEAMRT_IMAGE ?= registry.gitlab.steamos.cloud/proton/steamrt4/sdk/x86_64:4.0.20260714.251823-0
 else ifeq ($(TARGET_ARCH),arm64)
-	STEAMRT_IMAGE ?= registry.gitlab.steamos.cloud/proton/steamrt4/sdk/arm64-llvm:4.0.20260331.220802-0
+	STEAMRT_IMAGE ?= registry.gitlab.steamos.cloud/proton/steamrt4/sdk/arm64-llvm:4.0.20260714.251823-0
 else
 	ARCHS := $(error Unknown TARGET_ARCH=$(TARGET_ARCH))
 endif
@@ -242,6 +242,24 @@ $(eval $(call rules-configure,libpcap,x86_64,unix))
 $(eval $(call rules-configure,libpcap,aarch64,unix))
 
 ##
+## sbc
+##
+
+# SBC encoder for Bluetooth DualShock 4 speaker audio, loaded at runtime by
+# winepulse.
+
+SBC_CONFIGURE_ARGS := \
+	--enable-shared \
+	--disable-static \
+	--disable-tools \
+	--disable-tester
+
+$(eval $(call rules-source,sbc,$(SRCDIR)/sbc))
+$(eval $(call rules-configure,sbc,i386,unix))
+$(eval $(call rules-configure,sbc,x86_64,unix))
+$(eval $(call rules-configure,sbc,aarch64,unix))
+
+##
 ## graphene
 ##
 
@@ -296,8 +314,59 @@ $(OBJ)/.bzip2-%-build:
 	cp -a "$(BZIP2_$*_OBJ)/bzlib.h" "$(BZIP2_$*_INCDIR)/"
 	touch $@
 
+##
+## PipeWire ALSA PCM plugin
+##
+
+$(eval $(call rules-source,pipewire-alsa,$(SRCDIR)/pipewire/pipewire-alsa/alsa-plugins))
+$(eval $(call create-rules-common,pipewire-alsa,PIPEWIRE_ALSA,x86_64,unix))
+$(eval $(call create-rules-common,pipewire-alsa,PIPEWIRE_ALSA,aarch64,unix))
+
+$(OBJ)/.pipewire-alsa-post-source:
+	patch -d "$(PIPEWIRE_ALSA_SRC)" -Np1 -i "$(realpath $(SRCDIR)/patches/pipewire/0001-alsa-pcm-support-aux-channel-map.patch)"
+	touch $@
+
+$(OBJ)/.pipewire-alsa-x86_64-configure:
+	@echo ":: configuring pipewire-alsa-x86_64..." >&2
+	touch $@
+
+$(OBJ)/.pipewire-alsa-aarch64-configure:
+	@echo ":: configuring pipewire-alsa-aarch64..." >&2
+	touch $@
+
+$(OBJ)/.pipewire-alsa-x86_64-build:
+	@echo ":: building pipewire-alsa-x86_64..." >&2
+	mkdir -p "$(PIPEWIRE_ALSA_x86_64_LIBDIR)/$(x86_64-unix_LIBDIR)/alsa-lib"
+	env $(PIPEWIRE_ALSA_x86_64_ENV) \
+	    "$(x86_64-unix_TARGET)-gcc" -shared -fPIC -DPIC \
+	    $$("$(x86_64-unix_TARGET)-pkg-config" --cflags alsa libpipewire-0.3 libspa-0.2) \
+	    $(x86_64_CFLAGS) $(CFLAGS) \
+	    -Wl,-soname,libasound_module_pcm_pipewire.so \
+	    -o "$(PIPEWIRE_ALSA_x86_64_LIBDIR)/$(x86_64-unix_LIBDIR)/alsa-lib/libasound_module_pcm_pipewire.so" \
+	    "$(PIPEWIRE_ALSA_SRC)/pcm_pipewire.c" \
+	    $$("$(x86_64-unix_TARGET)-pkg-config" --libs alsa libpipewire-0.3 libspa-0.2) \
+	    $(x86_64_LDFLAGS) $(LDFLAGS)
+	touch $@
+
+$(OBJ)/.pipewire-alsa-aarch64-build:
+	@echo ":: building pipewire-alsa-aarch64..." >&2
+	mkdir -p "$(PIPEWIRE_ALSA_aarch64_LIBDIR)/$(aarch64-unix_LIBDIR)/alsa-lib"
+	env $(PIPEWIRE_ALSA_aarch64_ENV) \
+	    "$(aarch64-unix_TARGET)-gcc" -shared -fPIC -DPIC \
+	    $$("$(aarch64-unix_TARGET)-pkg-config" --cflags alsa libpipewire-0.3 libspa-0.2) \
+	    $(aarch64_CFLAGS) $(CFLAGS) \
+	    -Wl,-soname,libasound_module_pcm_pipewire.so \
+	    -o "$(PIPEWIRE_ALSA_aarch64_LIBDIR)/$(aarch64-unix_LIBDIR)/alsa-lib/libasound_module_pcm_pipewire.so" \
+	    "$(PIPEWIRE_ALSA_SRC)/pcm_pipewire.c" \
+	    $$("$(aarch64-unix_TARGET)-pkg-config" --libs alsa libpipewire-0.3 libspa-0.2) \
+	    $(aarch64_LDFLAGS) $(LDFLAGS)
+	touch $@
+
 FFMPEG_DEPENDS = bzip2 dav1d xz
 
+# The crypto protocol is what FFmpeg's HLS demuxer opens AES-128 encrypted segments with.
+# The rtmp and rtmps protocols are for winedmo's RTMP support, which Media Foundation on
+# Windows does not have (patches/ge-video-rework, "winedmo: Play RTMP streams.").
 FFMPEG_CONFIGURE_ARGS := \
 	--enable-shared \
 	--disable-static \
@@ -307,7 +376,13 @@ FFMPEG_CONFIGURE_ARGS := \
 	--disable-inline-asm \
 	--enable-lzma \
 	--enable-bzlib \
+	--enable-gnutls \
+	--enable-libdav1d \
 	--enable-demuxers \
+	--enable-protocol=https \
+	--enable-protocol=crypto \
+	--enable-protocol=rtmp \
+	--enable-protocol=rtmps \
 	--enable-decoders \
 	--enable-encoders \
 	--enable-bsfs \
@@ -332,6 +407,8 @@ $(eval $(call rules-source,ffmpeg,$(SRCDIR)/ffmpeg))
 $(eval $(call rules-configure,ffmpeg,i386,unix))
 $(eval $(call rules-configure,ffmpeg,x86_64,unix))
 $(eval $(call rules-configure,ffmpeg,aarch64,unix))
+
+$(OBJ)/.ffmpeg-%-configure: $(MAKEFILE_LIST)
 
 ## ffmpeg is shipped: winedmo links against it at runtime for demuxing.
 
@@ -373,6 +450,13 @@ $(eval $(call rules-cmake,glslang,aarch64,unix))
 
 LSTEAMCLIENT_DEPENDS = wine
 
+ifeq ($(TARGET_ARCH),arm64)
+# Wine's ARM64X build installs its PE import libraries under the aarch64 build tree.
+LSTEAMCLIENT_i386_LIBFLAGS = -L$(WINE_aarch64_LIBDIR)/wine/i386-windows
+LSTEAMCLIENT_x86_64_LIBFLAGS = -L$(WINE_aarch64_LIBDIR)/wine/x86_64-windows
+LSTEAMCLIENT_arm64ec_LIBFLAGS = -L$(WINE_aarch64_LIBDIR)/wine/aarch64-windows
+endif
+
 $(eval $(call rules-source,lsteamclient,$(SRCDIR)/lsteamclient))
 $(eval $(call rules-makedep,lsteamclient,i386))
 $(eval $(call rules-makedep,lsteamclient,x86_64))
@@ -381,13 +465,13 @@ $(eval $(call rules-makedep,lsteamclient,aarch64))
 
 ##
 ## openxr
-## Note 32-bit is not supported by SteamVR, so we don't build it.
+## 32-bit is built for the decoupled wineopenxr (i386 apps without WoW64).
 ##
 
 OPENXR_CMAKE_ARGS = -DHAVE_FILESYSTEM_WITHOUT_LIB=0
 
 $(eval $(call rules-source,openxr,$(SRCDIR)/OpenXR-SDK))
-# $(eval $(call rules-cmake,openxr,i386,unix))
+$(eval $(call rules-cmake,openxr,i386,unix))
 $(eval $(call rules-cmake,openxr,x86_64,unix))
 $(eval $(call rules-cmake,openxr,aarch64,unix))
 
@@ -403,6 +487,8 @@ $(eval $(call rules-makedep,umuexe,i386))
 $(eval $(call rules-makedep,umuexe,x86_64))
 $(eval $(call rules-makedep,umuexe,aarch64))
 
+default_pfx: umuexe
+
 
 ##
 ## steam.exe
@@ -417,8 +503,35 @@ $(eval $(call rules-makedep,steamexe,aarch64))
 
 
 ##
+## piper-phonemize
+##
+
+PIPER_PHONEMIZE_SOURCE_ARGS = \
+  --exclude lib
+
+PIPER_PHONEMIZE_x86_64_CMAKE_ARGS = -DONNXRUNTIME_URL=https://proton-archive.steamos.cloud/download/onnx/onnxruntime-linux-x64-1.14.1.tgz
+PIPER_PHONEMIZE_aarch64_CMAKE_ARGS = -DONNXRUNTIME_URL=https://proton-archive.steamos.cloud/download/onnx/onnxruntime-linux-aarch64-1.14.1.tgz
+
+$(eval $(call rules-source,piper-phonemize,$(SRCDIR)/piper-phonemize))
+$(eval $(call rules-cmake,piper-phonemize,x86_64,unix))
+$(eval $(call rules-cmake,piper-phonemize,aarch64,unix))
+
+$(OBJ)/.piper-phonemize-x86_64-post-build:
+	mv $(PIPER_PHONEMIZE_x86_64_DST)/lib/*.so* $(PIPER_PHONEMIZE_x86_64_DST)/lib/$(x86_64-unix_TARGET)
+	touch $@
+
+$(OBJ)/.piper-phonemize-aarch64-post-build:
+	mv $(PIPER_PHONEMIZE_aarch64_DST)/lib/*.so* $(PIPER_PHONEMIZE_aarch64_DST)/lib/$(aarch64-unix_TARGET)
+	touch $@
+
+##
 ## piper
 ##
+
+PIPER_DEPENDS = piper-phonemize
+
+PIPER_x86_64_CMAKE_ARGS = -DPIPER_PHONEMIZE_DIR=$(PIPER_PHONEMIZE_x86_64_DST)
+PIPER_aarch64_CMAKE_ARGS = -DPIPER_PHONEMIZE_DIR=$(PIPER_PHONEMIZE_aarch64_DST)
 
 $(eval $(call rules-source,piper,$(SRCDIR)/piper))
 $(eval $(call rules-cmake,piper,x86_64,unix))
@@ -426,14 +539,18 @@ $(eval $(call rules-cmake,piper,aarch64,unix))
 
 $(OBJ)/.piper-x86_64-post-build:
 	mkdir -p $(PIPER_x86_64_DST)/lib/$(x86_64-unix_TARGET)
+	mv $(PIPER_x86_64_DST)/$(x86_64-unix_TARGET)/* $(PIPER_x86_64_DST)/lib/$(x86_64-unix_TARGET)
 	mv $(PIPER_x86_64_DST)/*.so* $(PIPER_x86_64_DST)/lib/$(x86_64-unix_TARGET)
+	rmdir $(PIPER_x86_64_DST)/$(x86_64-unix_TARGET)
 	mkdir -p $(DST_DIR)/share
 	cp -a $(PIPER_x86_64_DST)/{espeak-ng-data,libtashkeel_model.ort} $(DST_DIR)/share/
 	touch $@
 
 $(OBJ)/.piper-aarch64-post-build:
 	mkdir -p $(PIPER_aarch64_DST)/lib/$(aarch64-unix_TARGET)
+	mv $(PIPER_aarch64_DST)/$(aarch64-unix_TARGET)/* $(PIPER_aarch64_DST)/lib/$(aarch64-unix_TARGET)
 	mv $(PIPER_aarch64_DST)/*.so* $(PIPER_aarch64_DST)/lib/$(aarch64-unix_TARGET)
+	rmdir $(PIPER_aarch64_DST)/$(aarch64-unix_TARGET)
 ifeq ($(findstring x86_64,$(unix_ARCHS)),)
 	mkdir -p $(DST_DIR)/share
 	cp -a $(PIPER_aarch64_DST)/{espeak-ng-data,libtashkeel_model.ort} $(DST_DIR)/share/
@@ -573,15 +690,15 @@ WINE_aarch64_AUTOCONF_ARGS = \
 
 WINE_i386_AUTOCONF_ARGS += \
   VKD3D_PE_CFLAGS="-I$(VULKAN_HEADERS_i386_DST)/include -I$(VKD3D_i386_DST)/include/vkd3d" \
-  VKD3D_PE_LIBS="-L$(VKD3D_i386_LIBDIR)/vkd3d/i386-windows -l:libvkd3d-1.dll -l:libvkd3d-shader-1.dll -l:libvkd3d-utils-1.dll"
+  VKD3D_PE_LIBS="-L$(VKD3D_i386_LIBDIR) -lvkd3d -lvkd3d-shader -lvkd3d-utils"
 WINE_x86_64_AUTOCONF_ARGS += \
   VKD3D_PE_CFLAGS="-I$(VULKAN_HEADERS_x86_64_DST)/include -I$(VKD3D_x86_64_DST)/include/vkd3d" \
-  VKD3D_PE_LIBS="-L$(VKD3D_x86_64_LIBDIR)/vkd3d/x86_64-windows -l:libvkd3d-1.dll -l:libvkd3d-shader-1.dll -l:libvkd3d-utils-1.dll"
+  VKD3D_PE_LIBS="-L$(VKD3D_x86_64_LIBDIR) -lvkd3d -lvkd3d-shader -lvkd3d-utils"
 
 WINE_DEPENDS = ffmpeg openfst kaldi vosk libxml2 libxkbcommon libpcap
-WINE_i386_DEPENDS = vkd3d
-WINE_x86_64_DEPENDS = piper vkd3d openxr
-WINE_aarch64_DEPENDS = piper openxr
+WINE_i386_DEPENDS = vkd3d openxr
+WINE_x86_64_DEPENDS = piper-phonemize piper vkd3d openxr
+WINE_aarch64_DEPENDS = piper-phonemize piper openxr
 
 WINE_i386_LIBDIR = $(WINE_i386_DST)/lib
 WINE_x86_64_LIBDIR = $(WINE_x86_64_DST)/lib
@@ -618,6 +735,9 @@ $(OBJ)/.wine-x86_64-post-build:
 	mkdir -p $(DST_DIR)/share
 	cp -a $(WINE_x86_64_DST)/share/wine $(DST_DIR)/share
 
+	mkdir -p $(DST_DIR)/share/soundfonts
+	cp -a $(SRCDIR)/soundfonts/GeneralUser-GS.sf2 $(SRCDIR)/soundfonts/GeneralUser-GS-LICENSE.txt $(DST_DIR)/share/soundfonts/
+
 	# Install wineopenxr runtime json
 	mkdir -p $(DST_DIR)/share/openxr
 	if [ -f "$(WINEOPENXR64_JSON_SRC)" ]; then \
@@ -636,6 +756,9 @@ ifeq ($(findstring x86_64,$(unix_ARCHS)),)
 	mkdir -p $(DST_DIR)/share
 	cp -a $(WINE_aarch64_DST)/share/wine $(DST_DIR)/share
 endif
+	mkdir -p $(DST_DIR)/share/soundfonts
+	cp -a $(SRCDIR)/soundfonts/GeneralUser-GS.sf2 $(SRCDIR)/soundfonts/GeneralUser-GS-LICENSE.txt $(DST_DIR)/share/soundfonts/
+
 	# Install wineopenxr runtime json
 	mkdir -p $(DST_DIR)/share/openxr
 	if [ -f "$(WINEOPENXR64_JSON_SRC)" ]; then \
@@ -706,11 +829,19 @@ DXVK_arm64ec_SOURCE_DATE_EPOCH := $(shell expr $(arm64ec_SOURCE_DATE_EPOCH) - 1)
 DXVK_SOURCE_ARGS = \
   --exclude version.h.in \
 
-DXVK_MESON_ARGS = -Db_ndebug=true --force-fallback-for=libdisplay-info
+DXVK_arm64ec_CFLAGS = -marm64x
+DXVK_arm64ec_LDFLAGS = -marm64x
+
 DXVK_i386_MESON_ARGS = --bindir=$(DXVK_i386_DST)/lib/wine/dxvk/i386-windows
 DXVK_x86_64_MESON_ARGS = --bindir=$(DXVK_x86_64_DST)/lib/wine/dxvk/x86_64-windows
 DXVK_arm64ec_MESON_ARGS = --bindir=$(DXVK_arm64ec_DST)/lib/wine/dxvk/aarch64-windows
 DXVK_HOST_DEPENDS = glslang
+
+# Tag the version string of a component built from a modified tree (GE
+# patches, or anything else uncommitted), so its developers can tell from a
+# bug report that the build is not their upstream code.
+GE_DIRTY_TAG := -GE-Proton(dirty)
+ge-dirty-tag = $(if $(shell git -C $(1) status --porcelain 2>/dev/null),$(GE_DIRTY_TAG))
 
 $(eval $(call rules-source,dxvk,$(SRCDIR)/dxvk))
 $(eval $(call rules-meson,dxvk,i386,windows))
@@ -718,7 +849,7 @@ $(eval $(call rules-meson,dxvk,x86_64,windows))
 $(eval $(call rules-meson,dxvk,arm64ec,windows))
 
 $(OBJ)/.dxvk-post-source:
-	sed -re 's#@VCS_TAG@#$(shell git -C $(SRCDIR)/dxvk describe --always --abbrev=15 --dirty=0 || echo deadbeef)#' \
+	sed -re 's#@VCS_TAG@#$(shell git -C $(SRCDIR)/dxvk describe --always --abbrev=15 || echo deadbeef)$(call ge-dirty-tag,$(SRCDIR)/dxvk)#' \
 	    $(SRCDIR)/dxvk/version.h.in > $(DXVK_SRC)/version.h.in
 	mkdir -p $(DST_LIBDIR)/wine/dxvk
 	rm -rf $(DST_LIBDIR)/wine/dxvk/version
@@ -746,7 +877,7 @@ $(eval $(call rules-source,d7vk,$(SRCDIR)/d7vk))
 $(eval $(call rules-meson,d7vk,i386,windows))
 
 $(OBJ)/.d7vk-post-source:
-	sed -re 's#@VCS_TAG@#$(shell git -C $(SRCDIR)/d7vk describe --always --abbrev=15 --dirty=0 || echo deadbeef)#' \
+	sed -re 's#@VCS_TAG@#$(shell git -C $(SRCDIR)/d7vk describe --always --abbrev=15 || echo deadbeef)$(call ge-dirty-tag,$(SRCDIR)/d7vk)#' \
 	    $(SRCDIR)/d7vk/version.h.in > $(D7VK_SRC)/version.h.in
 	mkdir -p $(DST_LIBDIR)/wine/d7vk
 	rm -rf $(DST_LIBDIR)/wine/d7vk/version
@@ -765,11 +896,30 @@ DXVK_NVAPI_arm64ec_MESON_ARGS = --bindir=$(DXVK_NVAPI_arm64ec_DST)/lib/wine/nvap
 $(eval $(call rules-source,dxvk-nvapi,$(SRCDIR)/dxvk-nvapi))
 $(eval $(call rules-meson,dxvk-nvapi,i386,windows))
 $(eval $(call rules-meson,dxvk-nvapi,x86_64,windows))
+$(eval $(call rules-meson,dxvk-nvapi,arm64ec,windows))
 
 $(OBJ)/.dxvk-nvapi-post-source:
 	mkdir -p $(DST_LIBDIR)/wine/nvapi
 	rm -rf $(DST_LIBDIR)/wine/nvapi/version
 	echo "$(shell git -C $(SRCDIR) submodule status -- dxvk-nvapi)" > $(DST_LIBDIR)/wine/nvapi/version
+	touch $@
+
+
+##
+## dxvk-igdext
+##
+
+DXVK_IGDEXT_x86_64_CMAKE_ARGS = \
+  -DCMAKE_TOOLCHAIN_FILE=$(DXVK_IGDEXT_SRC)/toolchain-mingw64.cmake \
+  -DCMAKE_INSTALL_BINDIR=$(DXVK_IGDEXT_x86_64_DST)/lib/wine/igdext/x86_64-windows
+
+$(eval $(call rules-source,dxvk-igdext,$(SRCDIR)/dxvk-igdext))
+$(eval $(call rules-cmake,dxvk-igdext,x86_64,windows))
+
+$(OBJ)/.dxvk-igdext-post-source:
+	mkdir -p $(DST_LIBDIR)/wine/igdext
+	rm -rf $(DST_LIBDIR)/wine/igdext/version
+	echo "$(shell git -C $(SRCDIR) submodule status -- dxvk-igdext)" > $(DST_LIBDIR)/wine/igdext/version
 	touch $@
 
 
@@ -837,6 +987,8 @@ $(OBJ)/.vkd3d-i386-post-build: $(OBJ)/.wine-$(HOST_ARCH)-tools
 	cp $(VKD3D_i386_DST)/bin/libvkd3d-utils-1.dll $(VKD3D_i386_LIBDIR)/vkd3d/i386-windows
 	touch $@
 
+default_pfx: vkd3d
+
 
 ##
 ## vkd3d-proton
@@ -857,6 +1009,9 @@ VKD3D_PROTON_x86_64_MESON_ARGS = --bindir=$(VKD3D_PROTON_x86_64_DST)/lib/wine/vk
 VKD3D_PROTON_arm64ec_MESON_ARGS = --bindir=$(VKD3D_PROTON_arm64ec_DST)/lib/wine/vkd3d-proton/aarch64-windows
 VKD3D_PROTON_HOST_DEPENDS = glslang
 
+VKD3D_PROTON_arm64ec_CFLAGS = -marm64x
+VKD3D_PROTON_arm64ec_LDFLAGS = -marm64x
+
 ifneq ($(UNSTRIPPED_BUILD),)
 	VKD3D_PROTON_MESON_ARGS = -Denable_trace=true
 endif
@@ -869,7 +1024,7 @@ $(eval $(call rules-meson,vkd3d-proton,arm64ec,windows))
 $(OBJ)/.vkd3d-proton-post-source:
 	sed -re 's#@VCS_TAG@#$(shell git -C $(SRCDIR)/vkd3d-proton describe --always --exclude=* --abbrev=15 --dirty=0 || echo deadbeef)#' \
 	    $(SRCDIR)/vkd3d-proton/vkd3d_build.h.in > $(VKD3D_PROTON_SRC)/vkd3d_build.h.in
-	sed -re 's#@VCS_TAG@#$(shell git -C $(SRCDIR)/vkd3d-proton describe --always --tags --dirty=+ || echo deadbeef)#' \
+	sed -re 's#@VCS_TAG@#$(shell git -C $(SRCDIR)/vkd3d-proton describe --always --tags || echo deadbeef)$(if $(call ge-dirty-tag,$(SRCDIR)/vkd3d-proton),$(GE_DIRTY_TAG)+)#' \
 	    $(SRCDIR)/vkd3d-proton/vkd3d_version.h.in > $(VKD3D_PROTON_SRC)/vkd3d_version.h.in
 	mkdir -p $(DST_LIBDIR)/wine/vkd3d-proton
 	rm -rf $(DST_LIBDIR)/wine/vkd3d-proton/version
@@ -878,16 +1033,53 @@ $(OBJ)/.vkd3d-proton-post-source:
 
 
 ##
+## nvidia-libs
+##
+ifeq ($(TARGET_ARCH),x86_64)
+ifneq ($(WITHOUT_NVIDIA_LIBS),1)
+include $(SRC)/make/rules-nvidia-libs.mk
+include $(SRC)/nvidia-libs/build-nvcuda.mk
+include $(SRC)/nvidia-libs/build-nvenc.mk
+include $(SRC)/nvidia-libs/build-wine-nvml.mk
+include $(SRC)/nvidia-libs/build-wine-nvoptix.mk
+endif # WITHOUT_NVIDIA_LIBS
+endif # TARGET_ARCH=x86_64
+
+
+##
+## vklayers
+##
+
+ifneq ($(WITHOUT_VKLAYERS),1)
+include $(SRC)/vklayers/build-dxvk-nvapi-vkreflex-layer.mk
+include $(SRC)/vklayers/build-pyroveil.mk
+include $(SRC)/vklayers/build-low_latency_layer.mk
+include $(SRC)/vklayers/build-vkbasalt.mk
+include $(SRC)/vklayers/build-steam-overlay-wayland.mk
+include $(SRC)/vklayers/build-hdr-colorspace.mk
+endif # WITHOUT_VKLAYERS
+
+
+##
 ## FEX
 ##
 
 ifneq ($(findstring aarch64,$(unix_ARCHS)),)
-FEX_CMAKE_ARGS = \
-  -DENABLE_FEXCORE_PROFILER=True -DCMAKE_BUILD_TYPE=Release -DENABLE_LTO=False \
-  -DBUILD_TESTING=False -DTUNE_CPU=none \
-  -DCMAKE_TOOLCHAIN_FILE=$(FEX_SRC)/Data/CMake/toolchain_mingw.cmake \
+FEX_COMMON_CMAKE_ARGS = \
+  -DENABLE_FEXCORE_PROFILER=True -DENABLE_LTO=False \
+  -DBUILD_TESTING=False -DTUNE_CPU=none -DRANGES_NATIVE=OFF \
+  -DBUILD_STEAM_SUPPORT=True \
   -DOVERRIDE_VERSION=$$(cat $(FEX_SRC)/.git_describe) \
   -DOVERRIDE_HASH=$$(cat $(FEX_SRC)/.git_rev)
+
+ifneq ($(UNSTRIPPED_BUILD),)
+FEX_COMMON_CMAKE_ARGS += -DCMAKE_BUILD_TYPE=RelWithDebInfo
+else
+FEX_COMMON_CMAKE_ARGS += -DCMAKE_BUILD_TYPE=Release
+endif
+
+FEX_CMAKE_ARGS = $(FEX_COMMON_CMAKE_ARGS) \
+  -DCMAKE_TOOLCHAIN_FILE=$(FEX_SRC)/Data/CMake/toolchain_mingw.cmake \
 
 FEX_aarch64_CMAKE_ARGS = -DMINGW_TRIPLE=aarch64-w64-mingw32 -DCMAKE_INSTALL_LIBDIR=$(FEX_aarch64_DST)/lib/wine/aarch64-windows
 FEX_arm64ec_CMAKE_ARGS = -DMINGW_TRIPLE=arm64ec-w64-mingw32 -DCMAKE_INSTALL_LIBDIR=$(FEX_arm64ec_DST)/lib/wine/aarch64-windows
@@ -899,6 +1091,23 @@ $(eval $(call rules-cmake,fex,arm64ec,windows))
 $(OBJ)/.fex-post-source:
 	git -C $(SRCDIR)/FEX describe --abbrev=7 > $(FEX_SRC)/.git_describe
 	git -C $(SRCDIR)/FEX rev-parse --short=7 HEAD > $(FEX_SRC)/.git_rev
+	touch $@
+
+# share contents is duplicated between FEX arm64ec and aarch64 targets - only copy one
+$(OBJ)/.fex-aarch64-post-build:
+	mkdir -p $(DST_DIR)/share/fex-emu
+	cp -a $(FEX_aarch64_DST)/share/fex-emu/* $(DST_DIR)/share/fex-emu
+
+FEX_UNIXLIB_CMAKE_ARGS = $(FEX_COMMON_CMAKE_ARGS)
+
+FEX_UNIXLIB_aarch64_CMAKE_ARGS = -DCMAKE_INSTALL_LIBDIR=$(FEX_UNIXLIB_aarch64_DST)/lib/wine/aarch64-unix
+
+$(eval $(call rules-source,fex_unixlib,$(SRCDIR)/FEX/Source/Windows/UnixLib))
+$(eval $(call rules-cmake,fex_unixlib,aarch64,unix))
+
+$(OBJ)/.fex_unixlib-post-source:
+	git -C $(SRCDIR)/FEX describe --abbrev=7 > $(FEX_UNIXLIB_SRC)/.git_describe
+	git -C $(SRCDIR)/FEX rev-parse --short=7 HEAD > $(FEX_UNIXLIB_SRC)/.git_rev
 	touch $@
 
 FEX_CONFIG_JSON := $(DST_DIR)/share/fex-emu/Config.json
@@ -1016,22 +1225,29 @@ LIBERATION_SRCDIR = $(FONTS)/liberation-fonts/src
 SOURCE_HAN_SANS_SRCDIR = $(FONTS)/source-han-sans
 UME_DIR = $(FONTS)/ume
 
-msyh.ttf_CIDFONT = $(SOURCE_HAN_SANS_SRCDIR)/cidfont.ps.OTC.SC
-msyh.ttf_FEATURES = $(SOURCE_HAN_SANS_SRCDIR)/features.OTC.SC
+msyh.ttf_CIDFONT = $(SOURCE_HAN_SANS_SRCDIR)/Regular/cidfont.ps.OTC.SC
+msyh.ttf_FEATURES = $(SOURCE_HAN_SANS_SRCDIR)/Regular/features.OTC.SC
 msyh.ttf_SEQUENCES = $(SOURCE_HAN_SANS_SRCDIR)/SourceHanSans_CN_sequences.txt
 msyh.ttf_UNISOURCE = $(SOURCE_HAN_SANS_SRCDIR)/UniSourceHanSansCN-UTF32-H
 msyh.ttf_MENUNAMEDB = $(FONTS)/patches/YaHei-FontMenuNameDB
 msyh.ttf = $(FONTS_OBJ)/source-han/msyh.ttf
 
-simsun.ttf_CIDFONT = $(SOURCE_HAN_SANS_SRCDIR)/cidfont.ps.OTC.SC
-simsun.ttf_FEATURES = $(SOURCE_HAN_SANS_SRCDIR)/features.OTC.SC
+msyhbd.ttf_CIDFONT = $(SOURCE_HAN_SANS_SRCDIR)/Bold/cidfont.ps.OTC.SC
+msyhbd.ttf_FEATURES = $(SOURCE_HAN_SANS_SRCDIR)/Bold/features.OTC.SC
+msyhbd.ttf_SEQUENCES = $(SOURCE_HAN_SANS_SRCDIR)/SourceHanSans_CN_sequences.txt
+msyhbd.ttf_UNISOURCE = $(SOURCE_HAN_SANS_SRCDIR)/UniSourceHanSansCN-UTF32-H
+msyhbd.ttf_MENUNAMEDB = $(FONTS)/patches/YaHeiBold-FontMenuNameDB
+msyhbd.ttf = $(FONTS_OBJ)/source-han/msyhbd.ttf
+
+simsun.ttf_CIDFONT = $(SOURCE_HAN_SANS_SRCDIR)/Regular/cidfont.ps.OTC.SC
+simsun.ttf_FEATURES = $(SOURCE_HAN_SANS_SRCDIR)/Regular/features.OTC.SC
 simsun.ttf_SEQUENCES = $(SOURCE_HAN_SANS_SRCDIR)/SourceHanSans_CN_sequences.txt
 simsun.ttf_UNISOURCE = $(SOURCE_HAN_SANS_SRCDIR)/UniSourceHanSansCN-UTF32-H
 simsun.ttf_MENUNAMEDB = $(FONTS)/patches/SimSun-FontMenuNameDB
 simsun.ttf = $(FONTS_OBJ)/source-han/simsun.ttf
 
-nsimsun.ttf_CIDFONT = $(SOURCE_HAN_SANS_SRCDIR)/cidfont.ps.OTC.SC
-nsimsun.ttf_FEATURES = $(SOURCE_HAN_SANS_SRCDIR)/features.OTC.SC
+nsimsun.ttf_CIDFONT = $(SOURCE_HAN_SANS_SRCDIR)/Regular/cidfont.ps.OTC.SC
+nsimsun.ttf_FEATURES = $(SOURCE_HAN_SANS_SRCDIR)/Regular/features.OTC.SC
 nsimsun.ttf_SEQUENCES = $(SOURCE_HAN_SANS_SRCDIR)/SourceHanSans_CN_sequences.txt
 nsimsun.ttf_UNISOURCE = $(SOURCE_HAN_SANS_SRCDIR)/UniSourceHanSansCN-UTF32-H
 nsimsun.ttf_MENUNAMEDB = $(FONTS)/patches/NSimSun-FontMenuNameDB
@@ -1049,8 +1265,8 @@ msuigothic.ttf_FONT = $(UME_DIR)/ume-ugo4.ttf
 msuigothic.ttf_NAMETABLE_PATCH = $(FONTS)/patches/UmeUIGothic-nametable.patch
 msuigothic.ttf = $(FONTS_OBJ)/ume-gothic/msuigothic.ttf
 
-malgun.ttf_CIDFONT = $(SOURCE_HAN_SANS_SRCDIR)/cidfont.ps.OTC.K
-malgun.ttf_FEATURES = $(SOURCE_HAN_SANS_SRCDIR)/features.OTC.K
+malgun.ttf_CIDFONT = $(SOURCE_HAN_SANS_SRCDIR)/Regular/cidfont.ps.OTC.K
+malgun.ttf_FEATURES = $(SOURCE_HAN_SANS_SRCDIR)/Regular/features.OTC.K
 malgun.ttf_SEQUENCES = $(SOURCE_HAN_SANS_SRCDIR)/SourceHanSans_KR_sequences.txt
 malgun.ttf_UNISOURCE = $(SOURCE_HAN_SANS_SRCDIR)/UniSourceHanSansKR-UTF32-H
 malgun.ttf_MENUNAMEDB = $(FONTS)/patches/Malgun-FontMenuNameDB
@@ -1095,6 +1311,7 @@ noto_serif_tibetan.ttf = $(FONTS)/noto/NotoSerifTibetan-Regular.ttf
 micross.ttf = $(FONTS_OBJ)/micross.ttf
 nirmala.ttf = $(FONTS_OBJ)/nirmala.ttf
 alt_arial.ttf = $(ALT_FONTS_OBJ)/arial.ttf
+lucon.ttf = $(FONTS_OBJ)/lucon.ttf
 
 #The use of "Arial" here is for compatibility with programs that require that exact string. This font is not Arial.
 arial_NAMES := "Arial" "Arial" "Arial"
@@ -1148,7 +1365,10 @@ $(FONTS_OBJ)/source-han/%.ttf: $$(%.ttf_CIDFONT) $$(%.ttf_FEATURES) $$(%.ttf_SEQ
 	# to run it in a dedicated temporary directory to prevent concurrent instances
 	# to step onto each other's feet
 	(TEMP_DIR=`mktemp -d` && cd $$TEMP_DIR && afdko sfntedit -a CFF=$(abspath $($(notdir $@)).cff) $(abspath $@.tmp) && rm -fr $$TEMP_DIR)
-	if [ "$(notdir $@)" = "msyh.ttf" ]; then afdko otf2ttf -o $@.tmp.ttf $@.tmp; mv -f $@.tmp.ttf $@.tmp; fi
+	if [ "$(notdir $@)" = "msyh.ttf" ] || [ "$(notdir $@)" = "msyhbd.ttf" ]; then \
+		afdko otf2ttf -o $@.tmp.ttf $@.tmp; \
+		mv -f $@.tmp.ttf $@.tmp; \
+	fi
 	mv $@.tmp $@
 
 $(FONTS_OBJ)/ume-gothic/%.ttf: $$(%.ttf_FONT) $$(%.ttf_NAMETABLE_PATCH)
@@ -1187,25 +1407,36 @@ $(alt_arial.ttf): $(FONTS)/scripts/merge.py $(noto_sans.ttf) $(noto_sans_arabic.
 	$(FONTS)/scripts/merge.py $(noto_sans.ttf) $(noto_sans_arabic.ttf) $(noto_sans_hebrew.ttf) $(noto_sans_armenian.ttf) $(noto_sans_coptic.ttf) \
 		$(noto_sans_math.ttf) $(noto_sans_symbols.ttf) $(noto_sans_symbols2.ttf) $(noto_sans_mono.ttf) "Arial" "Arial" "Regular" $(FONTS)/ranges/arial $(alt_arial.ttf)
 
+$(lucon.ttf): $(FONTS)/scripts/merge.py $(noto_sans_mono.ttf) $(noto_sans_math.ttf) $(noto_sans_symbols.ttf) $(noto_sans_symbols2.ttf)
+	$(FONTS)/scripts/merge.py $(noto_sans_mono.ttf) $(noto_sans_math.ttf) $(noto_sans_symbols.ttf) $(noto_sans_symbols2.ttf) "LucidaConsole" "Lucida Console" "Regular" $(FONTS)/ranges/lucon $(lucon.ttf)
+
 fonts: $(msyh.ttf)
+fonts: $(msyhbd.ttf)
 fonts: $(simsun.ttc)
 fonts: $(msgothic.ttc)
 fonts: $(malgun.ttf)
 fonts: $(micross.ttf)
 fonts: $(nirmala.ttf)
 fonts: $(alt_arial.ttf)
+fonts: $(lucon.ttf)
 
 DIST_FONTS := $(DST_DIR)/share/fonts
 $(DIST_FONTS): fonts
 	mkdir -p $@
 	cp $(FONTS_OBJ)/*.ttf "$@"
 	cp $(FONTS_OBJ)/source-han/msyh.ttf "$@"
+	cp $(FONTS_OBJ)/source-han/msyhbd.ttf "$@"
 	cp $(FONTS_OBJ)/source-han/simsun.ttc "$@"
 	cp $(FONTS_OBJ)/ume-gothic/msgothic.ttc "$@"
 	cp $(FONTS_OBJ)/source-han/malgun.ttf "$@"
 	cp -r $(FONTS_OBJ)/alt "$@"
 
 all-dist: $(DIST_FONTS)
+
+fonts-distclean::
+	rm -rf $(FONTS_OBJ)
+
+distclean: fonts-distclean
 
 
 ##
@@ -1218,6 +1449,8 @@ GECKO_x86_64_TARBALL := wine-gecko-$(GECKO_VER)-x86_64.tar.xz
 GECKO_x86_64_TARBALL_URL := https://dl.winehq.org/wine/wine-gecko/$(GECKO_VER)/$(GECKO_x86_64_TARBALL)
 GECKO_i386_TARBALL_URL := https://dl.winehq.org/wine/wine-gecko/$(GECKO_VER)/$(GECKO_i386_TARBALL)
 GECKO_DST := $(DST_DIR)/share/wine/gecko
+GECKO_i386_DST := $(GECKO_DST)/wine-gecko-$(GECKO_VER)-x86
+GECKO_x86_64_DST := $(GECKO_DST)/wine-gecko-$(GECKO_VER)-x86_64
 
 $(SRC)/contrib/$(GECKO_x86_64_TARBALL):
 	mkdir -p $(dir $@)
@@ -1227,70 +1460,166 @@ $(SRC)/contrib/$(GECKO_i386_TARBALL):
 	mkdir -p $(dir $@)
 	wget --no-use-server-timestamps -O $@ $(GECKO_i386_TARBALL_URL) || (rm $@; false)
 
-$(OBJ)/.gecko-i386-dist: $(SRC)/contrib/$(GECKO_i386_TARBALL)
+$(GECKO_i386_DST): $(SRC)/contrib/$(GECKO_i386_TARBALL)
 	mkdir -p $(GECKO_DST)
 	rm -rf $(GECKO_DST)/wine-gecko-$(GECKO_VER)-x86
 	tar --no-same-owner -xf $< -C $(GECKO_DST)
-	touch $@
 
-$(OBJ)/.gecko-x86_64-dist: $(SRC)/contrib/$(GECKO_x86_64_TARBALL)
+$(GECKO_x86_64_DST): $(SRC)/contrib/$(GECKO_x86_64_TARBALL)
 	mkdir -p $(GECKO_DST)
 	rm -rf $(GECKO_DST)/wine-gecko-$(GECKO_VER)-x86_64
 	tar --no-same-owner -xf $< -C $(GECKO_DST)
+
+$(OBJ)/.gecko-i386-dist: $(GECKO_i386_DST)
+	touch $@
+
+$(OBJ)/.gecko-x86_64-dist: $(GECKO_x86_64_DST)
 	touch $@
 
 all-dist: $(OBJ)/.gecko-i386-dist $(OBJ)/.gecko-x86_64-dist
+
+gecko-distclean::
+	rm -rf $(OBJ)/.gecko-{i386,x86_64}-dist
+
+distclean: gecko-distclean
 
 
 ##
 ## wine-mono
 ##
 
-WINEMONO_VER := 11.0.0
-WINEMONO_TARBALL := wine-mono-$(WINEMONO_VER)-x86.tar.xz
+include $(SRC)/patches/wine-mono/source.conf
+WINEMONO_x86_64_TARBALL := wine-mono-$(WINEMONO_VER)-x86.tar.xz
+WINEMONO_aarch64_TARBALL := wine-mono-$(WINEMONO_VER)-arm64.tar.xz
+ifeq ($(TARGET_ARCH),arm64)
+WINEMONO_TARBALL := $(WINEMONO_aarch64_TARBALL)
+else
+WINEMONO_TARBALL := $(WINEMONO_x86_64_TARBALL)
+endif
 DIST_WINEMONO_DIR := $(DST_DIR)/share/wine/mono
 DIST_WINEMONO := $(OBJ)/.wine-mono-dist
+DIST_WINEMONO_TARGET := $(DIST_WINEMONO_DIR)/wine-mono-$(WINEMONO_VER)
 MONO_TARBALL_URL := https://github.com/madewokherd/wine-mono/releases/download/wine-mono-$(WINEMONO_VER)/$(WINEMONO_TARBALL)
+
+# Rebuild the native runtimes and patched class libraries from the matching release.
+WINEMONO_PREPARED := $(SRC)/wine-mono/.proton-prepared
+WINEMONO_RUNTIME_SRC := $(OBJ)/src-wine-mono-$(WINEMONO_VER)
+WINEMONO_SOURCE_STAMP := $(OBJ)/.wine-mono-$(WINEMONO_VER)-source
+WINEMONO_RUNTIME_STAMP := $(OBJ)/.wine-mono-$(WINEMONO_VER)-runtime
+WINEMONO_DRAWING_STAMP := $(OBJ)/.wine-mono-$(WINEMONO_VER)-drawing
+WINEMONO_FNA_STAMP := $(OBJ)/.wine-mono-$(WINEMONO_VER)-fna
+WINEMONO_DRAWING_SRC := $(WINEMONO_RUNTIME_SRC)/mono/mcs/class/lib/net_4_x-win32
+DIST_WINEMONO_DRAWING := $(DIST_WINEMONO_TARGET)/lib/mono/gac/System.Drawing/4.0.0.0__b03f5f7f11d50a3a
+WINEMONO_PATCHES := $(sort $(wildcard $(SRC)/patches/wine-mono/*.patch $(SRC)/patches/wine-mono/fna/*.patch))
 
 $(SRC)/contrib/$(WINEMONO_TARBALL):
 	mkdir -p $(dir $@)
 	wget --no-use-server-timestamps -O $@ $(MONO_TARBALL_URL) || (rm $@; false)
 
-$(DIST_WINEMONO): $(SRC)/contrib/$(WINEMONO_TARBALL)
+$(WINEMONO_PREPARED): $(SRC)/patches/wine-mono/source.conf $(SRC)/patches/wine-mono/prepare.sh $(WINEMONO_PATCHES)
+	@echo "Wine-Mono source is missing or stale; run ./patches/protonprep-valve-staging.sh first." >&2
+	@exit 1
+
+$(WINEMONO_SOURCE_STAMP): $(WINEMONO_PREPARED) $(SRC)/Makefile.in
+	rm -rf $(WINEMONO_RUNTIME_SRC)
+	mkdir -p $(WINEMONO_RUNTIME_SRC)
+	rsync -a --exclude .proton-prepared $(SRC)/wine-mono/ $(WINEMONO_RUNTIME_SRC)/
+	touch $@
+
+$(WINEMONO_RUNTIME_STAMP): $(WINEMONO_SOURCE_STAMP)
+	mkdir -p $(WINEMONO_RUNTIME_SRC)/build $(WINEMONO_RUNTIME_SRC)/image
+	# mono.make appends a PDB filename even for DWARF; override its PDB linker flags.
+	# Keep GCC support code in the DLL; the SDK's libgcc DLL is not distributed.
+	+$(MAKE) -C $(WINEMONO_RUNTIME_SRC) AUTO_LLVM_MINGW=0 \
+	    MINGW_x86=$(i386-windows_TARGET) MINGW_x86_64=$(x86_64-windows_TARGET) \
+	    ENABLE_DEBUG_SYMBOLS=1 PREFER_DWARF_SYMBOLS=1 \
+	    PDB_LDFLAGS_LIBMONO_x86=-static-libgcc PDB_LDFLAGS_LIBMONO_x86_64=-static-libgcc \
+	    libmono-2.0-x86.dll libmono-2.0-x86_64.dll
+	touch $@
+
+$(WINEMONO_DRAWING_STAMP): $(WINEMONO_RUNTIME_STAMP)
+	# Use Mono's own compiler bootstrap and Windows class-library profile.
+	# Only System.Drawing is packaged; keep the other release assemblies intact.
+	+$(MAKE) -C $(WINEMONO_RUNTIME_SRC) AUTO_LLVM_MINGW=0 \
+	    BUILDDIR=$(WINEMONO_RUNTIME_SRC)/build build_profiles=net_4_x \
+	    $(WINEMONO_RUNTIME_SRC)/build/mono-unix/.built-win32
+	test -s $(WINEMONO_DRAWING_SRC)/System.Drawing.dll
+	touch $@
+
+$(WINEMONO_FNA_STAMP): $(WINEMONO_DRAWING_STAMP)
+	# Reuse the host Mono compiler; retain the release's FNA3D and XNA ABI stubs.
+	+$(MAKE) -C $(WINEMONO_RUNTIME_SRC) AUTO_LLVM_MINGW=0 \
+	    BUILDDIR=$(WINEMONO_RUNTIME_SRC)/build build_profiles=net_4_x WineMono.FNA.dll
+	test -s $(WINEMONO_RUNTIME_SRC)/FNA/bin/Release/WineMono.FNA.dll
+	touch $@
+
+$(DIST_WINEMONO_TARGET): $(SRC)/contrib/$(WINEMONO_TARBALL)
 	mkdir -p $(DIST_WINEMONO_DIR)
 	rm -rf $(DIST_WINEMONO_DIR)/wine-mono-$(WINEMONO_VER)
 	tar --no-same-owner -xf $< -C $(DIST_WINEMONO_DIR)
+
+$(DIST_WINEMONO): $(DIST_WINEMONO_TARGET) $(WINEMONO_FNA_STAMP)
+	cp $(WINEMONO_RUNTIME_SRC)/image/bin/libmono-2.0-x86.dll $(WINEMONO_RUNTIME_SRC)/image/bin/libmono-2.0-x86_64.dll $(DIST_WINEMONO_TARGET)/bin/
+	cp $(WINEMONO_RUNTIME_SRC)/image/bin/libmono-2.0-x86.dbg $(WINEMONO_RUNTIME_SRC)/image/bin/libmono-2.0-x86_64.dbg $(DIST_WINEMONO_TARGET)/bin/
+	cp $(WINEMONO_DRAWING_SRC)/System.Drawing.dll $(DIST_WINEMONO_DRAWING)/
+	if test -f $(WINEMONO_DRAWING_SRC)/System.Drawing.pdb; then cp $(WINEMONO_DRAWING_SRC)/System.Drawing.pdb $(DIST_WINEMONO_DRAWING)/; fi
+	# Require the exact assembly identity already shipped by the binary release.
+	set -- $(WINEMONO_RUNTIME_SRC)/image/lib/mono/gac/WineMono.FNA/*/WineMono.FNA.dll; \
+	    test "$$#" -eq 1 && test -s "$$1" || exit 1; \
+	    version=$$(basename "$$(dirname "$$1")"); \
+	    dest="$(DIST_WINEMONO_TARGET)/lib/mono/gac/WineMono.FNA/$$version/WineMono.FNA.dll"; \
+	    test -f "$$dest" && cp "$$1" "$$dest"
 	rm -f $(DIST_WINEMONO_DIR)/wine-mono; ln -s wine-mono-$(WINEMONO_VER) $(DIST_WINEMONO_DIR)/wine-mono
 	touch $@
 
 all-dist: $(DIST_WINEMONO)
+
+# wineboot only installs the Wine Mono support package when it can find the
+# runtime, through the wine-mono symlink made above.
+default_pfx: $(DIST_WINEMONO)
+
+mono-distclean::
+	rm -rf $(OBJ)/.wine-mono-dist
+
+distclean: mono-distclean
 
 
 ##
 ## xalia
 ##
 
-XALIA_VER := 0.4.9
+XALIA_VER := 0.5.1
+ifeq ($(TARGET_ARCH),arm64)
+XALIA_ZIP := xalia-$(XALIA_VER)-net48-arm64-mono.zip
+else
 XALIA_ZIP := xalia-$(XALIA_VER)-net48-mono.zip
+endif
 DIST_XALIA_DIR := $(DST_DIR)/share/xalia
 DIST_XALIA := $(OBJ)/.xalia-dist
+DIST_XALIA_MAIN := $(DIST_XALIA_DIR)/main.gudl
 XALIA_ZIP_URL := https://github.com/madewokherd/xalia/releases/download/xalia-$(XALIA_VER)/$(XALIA_ZIP)
 
 $(SRC)/contrib/$(XALIA_ZIP):
 	mkdir -p $(dir $@)
 	wget --no-use-server-timestamps -O $@ $(XALIA_ZIP_URL) || (rm $@; false)
 
-$(DIST_XALIA): $(SRC)/contrib/$(XALIA_ZIP) $(SRC)/xalia-fixups.gudl
+$(DIST_XALIA_MAIN): $(SRC)/contrib/$(XALIA_ZIP) $(SRC)/xalia-fixups.gudl
 	rm -rf $(DIST_XALIA_DIR)
 	mkdir -p $(DIST_XALIA_DIR)
 	unzip $< -d $(DIST_XALIA_DIR)
 	mv $(DIST_XALIA_DIR)/main.gudl $(DIST_XALIA_DIR)/main.gudl.orig
 	cat $(SRC)/xalia-fixups.gudl $(DIST_XALIA_DIR)/main.gudl.orig|sed 's/\xef\xbb\xbf//' > $(DIST_XALIA_DIR)/main.gudl
 	rm $(DIST_XALIA_DIR)/main.gudl.orig
+
+$(DIST_XALIA): $(DIST_XALIA_MAIN)
 	touch $@
 
 all-dist: $(DIST_XALIA)
 
+xalia-distclean::
+	rm -rf $(OBJ)/.xalia-dist
+
+distclean: xalia-distclean
 
 ##
 ## ICU
@@ -1299,27 +1628,36 @@ all-dist: $(DIST_XALIA)
 ICU_VER := 6.8.2
 ICU_x86_64_DIST_DIR := $(DST_LIBDIR)/wine/icu/x86_64-windows
 ICU_x86_64_TARBALL := icu-$(ICU_VER)-x86_64.tar.xz
+ICU_x86_64_DIST := $(ICU_x86_64_DIST_DIR)/icudt68.dll
 ICU_i386_DIST_DIR := $(DST_LIBDIR)/wine/icu/i386-windows
 ICU_i386_TARBALL := icu-$(ICU_VER)-x86.tar.xz
+ICU_i386_DIST := $(ICU_i386_DIST_DIR)/icudt68.dll
 ICU_aarch64_DIST_DIR := $(DST_LIBDIR)/wine/icu/aarch64-windows
 ICU_aarch64_TARBALL := icu-$(ICU_VER)-x86_64.tar.xz # TODO: Build ICU for arm64(ec/x).
+ICU_aarch64_DIST := $(ICU_aarch64_DIST_DIR)/icudt68.dll
 
-$(OBJ)/.icu-x86_64-dist: $(SRC)/icu/$(ICU_x86_64_TARBALL)
+$(ICU_x86_64_DIST): $(SRC)/icu/$(ICU_x86_64_TARBALL)
 	mkdir -p $(ICU_x86_64_DIST_DIR)
 	rm -rf $(ICU_x86_64_DIST_DIR)/*.dll
 	tar --no-same-owner -xf $< -C $(ICU_x86_64_DIST_DIR)
-	touch $@
 
-$(OBJ)/.icu-i386-dist: $(SRC)/icu/$(ICU_i386_TARBALL)
+$(ICU_i386_DIST): $(SRC)/icu/$(ICU_i386_TARBALL)
 	mkdir -p $(ICU_i386_DIST_DIR)
 	rm -rf $(ICU_i386_DIST_DIR)/*.dll
 	tar --no-same-owner -xf $< -C $(ICU_i386_DIST_DIR)
-	touch $@
 
-$(OBJ)/.icu-aarch64-dist: $(SRC)/icu/$(ICU_aarch64_TARBALL)
+$(ICU_aarch64_DIST): $(SRC)/icu/$(ICU_aarch64_TARBALL)
 	mkdir -p $(ICU_aarch64_DIST_DIR)
 	rm -rf $(ICU_aarch64_DIST_DIR)/*.dll
 	tar --no-same-owner -xf $< -C $(ICU_aarch64_DIST_DIR)
+
+$(OBJ)/.icu-x86_64-dist: $(ICU_x86_64_DIST)
+	touch $@
+
+$(OBJ)/.icu-i386-dist: $(ICU_i386_DIST)
+	touch $@
+
+$(OBJ)/.icu-aarch64-dist: $(ICU_aarch64_DIST)
 	touch $@
 
 all-dist: $(OBJ)/.icu-x86_64-dist $(OBJ)/.icu-i386-dist
@@ -1328,19 +1666,21 @@ ifneq ($(findstring aarch64,$(unix_ARCHS)),)
 all-dist: $(OBJ)/.icu-aarch64-dist
 endif
 
+icu-distclean::
+	rm -rf $(OBJ)/.icu-{x86_64,i386}-dist
+
+distclean: icu-distclean
+
 ##
-## x11 locales
+## X11 locale
 ##
 
-X11_LOCALE_DIR := $(DST_DIR)/share/X11/
+DIST_X11_LOCALE := $(DST_DIR)/share/X11
+$(DIST_X11_LOCALE): $(SRC)/locale
+	mkdir -p $@
+	cp -R $< $(DIST_X11_LOCALE)
 
-$(OBJ)/.x11-locale-dist: $(SRC)/locale
-	rm -Rf $(X11_LOCALE_DIR)/
-	mkdir -p $(X11_LOCALE_DIR)
-	cp -R $< $(X11_LOCALE_DIR)
-	touch $@
-
-all-dist: $(OBJ)/.x11-locale-dist
+all-dist: $(DIST_X11_LOCALE)
 
 ##
 ## xrandr
@@ -1366,24 +1706,28 @@ $(SRC)/contrib/$(XRANDR_TARBALL):
 	mkdir -p $(SRC)/contrib
 	wget --no-use-server-timestamps -O $@ $(XRANDR_TARBALL_URL) || (rm $@; false)
 
-$(OBJ)/.xrandr-source: $(SRC)/contrib/$(XRANDR_TARBALL)
+$(XRANDR_SRC)/configure: $(SRC)/contrib/$(XRANDR_TARBALL)
 	rm -rf $(XRANDR_SRC)
 	mkdir -p $(XRANDR_SRC)
 	tar --no-same-owner --strip-components=1 -xf $< -C $(XRANDR_SRC)
+
+$(OBJ)/.xrandr-source: $(XRANDR_SRC)/configure
 	touch $@
 
 $(OBJ)/.xrandr-configure $(OBJ)/.xrandr-build $(XRANDR_DIST): CCACHE_BASEDIR = $(XRANDR_SRC)
 
-$(OBJ)/.xrandr-configure: $(OBJ)/.xrandr-source
+$(XRANDR_OBJ)/config.status: $(OBJ)/.xrandr-source $(XRANDR_SRC)/configure
 	rm -rf $(XRANDR_OBJ) $(XRANDR_DST)
 	mkdir -p $(XRANDR_OBJ)
 	cd $(XRANDR_OBJ) && env $(XRANDR_ENV) $(XRANDR_SRC)/configure $(--quiet?) -C \
 	    --prefix="$(XRANDR_DST)" \
 	    --bindir="$(XRANDR_DST)/bin" \
 	    --host="$($(XRANDR_ARCH)-unix_TARGET)"
+
+$(OBJ)/.xrandr-configure: $(XRANDR_OBJ)/config.status
 	touch $@
 
-$(OBJ)/.xrandr-build: $(OBJ)/.xrandr-configure
+$(OBJ)/.xrandr-build: $(OBJ)/.xrandr-configure $(XRANDR_OBJ)/config.status
 	cd $(XRANDR_OBJ) && env $(XRANDR_ENV) $(MAKE)
 	cd $(XRANDR_OBJ) && env $(XRANDR_ENV) $(MAKE) install
 	touch $@
@@ -1425,7 +1769,7 @@ endif
 ## default_pfx
 ##
 
-default_pfx: wine lsteamclient steamexe vrclient dxvk d7vk dxvk-nvapi vkd3d-proton
+default_pfx: wine lsteamclient steamexe vrclient dxvk d7vk dxvk-nvapi dxvk-igdext vkd3d-proton
 	find $(DST_LIBDIR)/wine -type f -execdir chmod a-w '{}' '+'
 	rm -rf $(abspath $(DIST_PREFIX))
 	rm -rf $(abspath $(DIST_PREFIX_ARM64))
@@ -1520,12 +1864,21 @@ $(OBJ)/.protonfixes-aarch64-dist:
 	rsync --delete -arx $(PROTONFIXES_aarch64_DST)/ $(PROTONFIXES_TARGET)
 	touch $@
 
+all-dist: protonfixes
+
+
 ##
 ## proton(.py), filelock.py, etc.
 ##
 
 FILELOCK_TARGET := $(addprefix $(DST_BASE)/,filelock.py)
 $(FILELOCK_TARGET): $(addprefix $(SRCDIR)/,filelock.py)
+
+VULKAN_BINDINGS_TARGET := $(addprefix $(DST_BASE)/,vulkan.py)
+$(VULKAN_BINDINGS_TARGET): $(addprefix $(SRCDIR)/,vulkan.py)
+
+UTILITIES_TARGET := $(addprefix $(DST_BASE)/,utilities.py)
+$(UTILITIES_TARGET): $(addprefix $(SRCDIR)/,utilities.py)
 
 PROTON_PY_TARGET := $(addprefix $(DST_BASE)/,proton)
 $(PROTON_PY_TARGET): $(addprefix $(SRCDIR)/,proton)
@@ -1537,7 +1890,16 @@ USER_SETTINGS_PY_TARGET := $(addprefix $(DST_BASE)/,user_settings.sample.py)
 $(USER_SETTINGS_PY_TARGET): $(addprefix $(SRCDIR)/,user_settings.sample.py)
 
 DIST_COPY_TARGETS := $(FILELOCK_TARGET) $(PROTON_PY_TARGET) \
+                     $(VULKAN_BINDINGS_TARGET) $(UTILITIES_TARGET) \
                      $(PROTON37_TRACKED_FILES_TARGET) $(USER_SETTINGS_PY_TARGET)
+
+ifeq ($(ENABLE_WOW64),1)
+USER_SETTINGS_WOW64_PY_TARGET := $(addprefix $(DST_BASE)/,user_settings.py)
+$(USER_SETTINGS_WOW64_PY_TARGET): | $(DST_DIR)
+	echo "user_settings = {\"PROTON_USE_WOW64\": \"1\"}" > $@
+
+all-dist: $(USER_SETTINGS_WOW64_PY_TARGET)
+endif
 
 $(DIST_COPY_TARGETS): | $(DST_DIR)
 	cp -a $(SRCDIR)/$(notdir $@) $@
@@ -1575,6 +1937,18 @@ redist: all
 	sha512sum $(BUILD_NAME).tar.gz > $(BUILD_NAME).sha512sum
 	sha256sum $(BUILD_NAME).* > SHA256SUMS
 	@echo "Proton build available at $(BUILD_NAME).tar.gz"
+
+##
+## make distclean
+##
+
+dist-distclean::
+	rm -rf $(OBJ)/wine
+	rm -rf $(OBJ)/dist
+	rm -rf $(OBJ)/compile_commands
+
+distclean: dist-distclean
+
 
 ##
 ## make module=$dllname module[32,64]
@@ -1624,7 +1998,7 @@ DOCKER_BASE = $(CONTAINER_ENGINE) run --rm -v $(SRC):$(SRC)$(CONTAINER_MOUNT_OPT
 
 .PHONY: dist deploy redist symstore-tarball
 .DEFAULT dist deploy redist symstore-tarball:
-	if [ "$(ENABLE_CCACHE)" -eq "1" ]; then mkdir -p $(CCACHE_DIR); fi
+	if [ "$(ENABLE_CCACHE)" = "1" ]; then mkdir -p $(CCACHE_DIR); fi
 	mkdir -p $(CARGO_HOME)
 	$(DOCKER_BASE) $(MAKE) -j$(J) $(filter -j%,$(MAKEFLAGS)) -f $(firstword $(MAKEFILE_LIST)) $(MFLAGS) $(MAKEOVERRIDES) CONTAINER=1 $@
 

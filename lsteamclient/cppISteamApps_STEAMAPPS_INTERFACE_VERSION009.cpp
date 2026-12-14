@@ -461,7 +461,7 @@ NTSTATUS ISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetFileDetails( void *args )
 {
     struct ISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetFileDetails_params *params = (struct ISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetFileDetails_params *)args;
     struct u_ISteamApps_STEAMAPPS_INTERFACE_VERSION009 *iface = (struct u_ISteamApps_STEAMAPPS_INTERFACE_VERSION009 *)params->u_iface;
-    char *u_pszFileName = steamclient_dos_to_unix_path( params->pszFileName, 0 );
+    char *u_pszFileName = steamclient_dos_to_unix_path_fixup_slash( params->pszFileName, 0 );
     params->_ret = iface->GetFileDetails( u_pszFileName );
     steamclient_free_path( u_pszFileName );
     return 0;
@@ -472,7 +472,7 @@ NTSTATUS wow64_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetFileDetails( void *a
 {
     struct wow64_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetFileDetails_params *params = (struct wow64_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetFileDetails_params *)args;
     struct u_ISteamApps_STEAMAPPS_INTERFACE_VERSION009 *iface = (struct u_ISteamApps_STEAMAPPS_INTERFACE_VERSION009 *)params->u_iface;
-    char *u_pszFileName = steamclient_dos_to_unix_path( params->pszFileName, 0 );
+    char *u_pszFileName = steamclient_dos_to_unix_path_fixup_slash( params->pszFileName, 0 );
     params->_ret = iface->GetFileDetails( u_pszFileName );
     steamclient_free_path( u_pszFileName );
     return 0;
@@ -601,6 +601,42 @@ NTSTATUS wow64_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetActiveBeta( void *ar
     struct wow64_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetActiveBeta_params *params = (struct wow64_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetActiveBeta_params *)args;
     struct u_ISteamApps_STEAMAPPS_INTERFACE_VERSION009 *iface = (struct u_ISteamApps_STEAMAPPS_INTERFACE_VERSION009 *)params->u_iface;
     params->_ret = iface->SetActiveBeta( params->pchBetaName );
+    return 0;
+}
+#endif
+
+NTSTATUS ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetGamePerformanceSetting( void *args )
+{
+    struct ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetGamePerformanceSetting_params *params = (struct ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetGamePerformanceSetting_params *)args;
+    struct u_ISteamApps_STEAMAPPS_INTERFACE_VERSION009 *iface = (struct u_ISteamApps_STEAMAPPS_INTERFACE_VERSION009 *)params->u_iface;
+    iface->SetGamePerformanceSetting( params->setting );
+    return 0;
+}
+
+#if defined(__x86_64__) || defined(__aarch64__)
+NTSTATUS wow64_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetGamePerformanceSetting( void *args )
+{
+    struct wow64_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetGamePerformanceSetting_params *params = (struct wow64_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetGamePerformanceSetting_params *)args;
+    struct u_ISteamApps_STEAMAPPS_INTERFACE_VERSION009 *iface = (struct u_ISteamApps_STEAMAPPS_INTERFACE_VERSION009 *)params->u_iface;
+    iface->SetGamePerformanceSetting( params->setting );
+    return 0;
+}
+#endif
+
+NTSTATUS ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetGameRenderResolution( void *args )
+{
+    struct ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetGameRenderResolution_params *params = (struct ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetGameRenderResolution_params *)args;
+    struct u_ISteamApps_STEAMAPPS_INTERFACE_VERSION009 *iface = (struct u_ISteamApps_STEAMAPPS_INTERFACE_VERSION009 *)params->u_iface;
+    iface->SetGameRenderResolution( params->unWidth, params->unHeight );
+    return 0;
+}
+
+#if defined(__x86_64__) || defined(__aarch64__)
+NTSTATUS wow64_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetGameRenderResolution( void *args )
+{
+    struct wow64_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetGameRenderResolution_params *params = (struct wow64_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_SetGameRenderResolution_params *)args;
+    struct u_ISteamApps_STEAMAPPS_INTERFACE_VERSION009 *iface = (struct u_ISteamApps_STEAMAPPS_INTERFACE_VERSION009 *)params->u_iface;
+    iface->SetGameRenderResolution( params->unWidth, params->unHeight );
     return 0;
 }
 #endif

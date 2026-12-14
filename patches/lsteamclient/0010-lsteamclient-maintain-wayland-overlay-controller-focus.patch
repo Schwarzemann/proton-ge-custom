@@ -1,0 +1,36 @@
+From: GE-Proton <noreply@localhost>
+Subject: [PATCH] lsteamclient: maintain Wayland overlay controller focus
+
+On compositors rejecting InputOnly XWayland focus, Steam can switch its
+controller context to Desktop or the desktop overlay's ClientUI when the
+overlay opens. Guide is still received but can be routed away from the game.
+Keep genuine Big Picture ClientUI assignments untouched, using the public
+ISteamUtils query to distinguish them.
+
+Run the guarded native focus adapter after callback retrieval, using the
+game's existing Steam pipe. The adapter itself, steam_overlay_focus.h, is
+GE-Proton code maintained directly in the repository like overlay_bridge/;
+this patch only hooks it into Valve's unixlib.cpp. Do not create extra
+threads or pipes, and do not perform Steam IPC from the Wayland event
+dispatcher.
+
+diff --git a/lsteamclient/unixlib.cpp b/lsteamclient/unixlib.cpp
+--- a/lsteamclient/unixlib.cpp
++++ b/lsteamclient/unixlib.cpp
+@@ -327,6 +327,8 @@ static void (*p_Steam_ReleaseThreadLocalMemory)( int );
+ static bool (*p_Steam_IsKnownInterface)( const char * );
+ static void (*p_Steam_NotifyMissingInterface)( int32_t, const char * );
+ 
++#include "steam_overlay_focus.h"
++
+ template< typename Params >
+ static NTSTATUS steamclient_Steam_BGetCallback( Params *params, bool wow64 )
+ {
+@@ -346,6 +348,7 @@ static NTSTATUS steamclient_Steam_BGetCallback( Params *params, bool wow64 )
+         params->_ret = true;
+     }
+ 
++    overlay_focus::sync( params->pipe );
+     return 0;
+ }
+ 
